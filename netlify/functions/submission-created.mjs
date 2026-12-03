@@ -140,4 +140,4 @@ export default async (req) => {
     return new Response('erro registrado', { status: 200 });
   }
 };
-export { addToCrm };
+export { addToCrm, accessToken };
