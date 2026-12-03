@@ -77,7 +77,7 @@ function proposalStage(state) {
 
 /* ---------- WhatsApp (API oficial da Meta) ---------- */
 async function whatsapp(text, env, fetchImpl = fetch) {
-  if (!env.WHATSAPP_TOKEN || !env.WHATSAPP_PHONE_ID || !env.WHATSAPP_TO) return 'WhatsApp não configurado (faltam variáveis no Netlify).';
+  if (!env.WHATSAPP_TOKEN || !env.WHATSAPP_PHONE_ID || !env.WHATSAPP_TO) return '';
   const to = env.WHATSAPP_TO.replace(/\D/g, '');
   const msg = env.WHATSAPP_TEMPLATE
     ? { messaging_product: 'whatsapp', to, type: 'template', template: { name: env.WHATSAPP_TEMPLATE, language: { code: 'pt_BR' }, components: [{ type: 'body', parameters: [{ type: 'text', text: text.replace(/\n+/g, ' · ').slice(0, 1000) }] }] } }
@@ -92,7 +92,7 @@ async function whatsapp(text, env, fetchImpl = fetch) {
 const TOOLS = [
   {
     name: 'criar_proposta',
-    description: 'Registra uma proposta no AIBeck OS (cria o cliente se não existir e a oportunidade na etapa de proposta) e envia o resumo no WhatsApp do Frederico.',
+    description: 'Registra uma proposta no AIBeck OS (cria o cliente se não existir e a oportunidade na etapa de proposta) e devolve o resumo (avisa no WhatsApp só se a API da Meta estiver configurada).',
     inputSchema: {
       type: 'object', required: ['empresa', 'valor'],
       properties: {
@@ -152,7 +152,7 @@ async function callTool(name, a, env, fetchImpl = fetch) {
     });
     const text = `📄 *Nova proposta — ${res.client.name}*\nValor: ${brl(res.deal.value)}${a.mensalidade ? ` + ${brl(a.mensalidade)}/mês` : ''}\nChance: ${res.deal.probability}%${a.previsao_fechamento ? `\nPrevisão: ${a.previsao_fechamento.split('-').reverse().join('/')}` : ''}${a.servico ? `\nServiço: ${a.servico}` : ''}\nEtapa: ${res.deal.stage}`;
     const wa = a.enviar_whatsapp === false ? 'WhatsApp não enviado (pedido).' : await whatsapp(text, env, fetchImpl);
-    return `Proposta registrada no AIBeck OS (id ${res.deal.id}).\n${text.replace(/\*/g, '')}\n${wa}`;
+    return `Proposta registrada no AIBeck OS (id ${res.deal.id}).\n${text.replace(/\*/g, '')}${wa ? '\n' + wa : ''}`;
   }
 
   if (name === 'ver_pipeline') {
