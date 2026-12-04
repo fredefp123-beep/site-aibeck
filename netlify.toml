@@ -7,3 +7,10 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# Endereço antigo do Netlify redireciona para o domínio oficial (evita conteúdo duplicado no Google)
+[[redirects]]
+  from = "https://aibeck.netlify.app/*"
+  to = "https://aibeck.com.br/:splat"
+  status = 301
+  force = true
