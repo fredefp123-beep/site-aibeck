@@ -261,7 +261,7 @@ html.com-abertura:not(.abertura-viva) .nav { opacity: 0; }
   .nav__marca img { height: 26px; }
   .nav__dir { margin-left: auto; }
   .nav__pill { min-height: 40px; padding: 0 16px; font-size: 13px; }
-  .hero__titulo { top: 84px; font-size: min(12.5vw, 8svh); }
+  .hero__titulo { top: auto; font-size: min(11.4vw, 7svh); }
   .hero__linha { white-space: normal; }
   .hero__botoes { justify-content: flex-start; }
   .bloco__titulo { font-size: 38px; }
@@ -411,3 +411,54 @@ html.com-abertura:not(.abertura-viva) .wpp { opacity: 0; }
   .final { height: 70svh; }
 }
 @media (min-width: 1024px) and (min-aspect-ratio: 4/5) { .hero__lado { bottom: 96px; } .custodia { bottom: 34px; } }
+
+/* ===================== rodada 4: celular mais navegável ===================== */
+.console__marca img { width: 22px; height: 22px; border-radius: 6px; }
+.nav__burger { display: none; }
+.nav__painel { display: none; }
+.pill--wpp { background: linear-gradient(135deg, #25d366, #12b886); color: #fff; }
+@media (max-width: 1023px), (max-aspect-ratio: 4/5) {
+  .barra, .menu { display: none !important; }
+  .nav { height: 60px; padding: 0 12px 0 16px; }
+  .nav__pill { min-height: 38px; padding: 0 14px; font-size: 12.5px; }
+  .nav__burger { display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(63, 210, 255, 0.3); background: rgba(10, 30, 50, 0.6); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .nav__burger i { display: block; width: 18px; height: 2px; border-radius: 2px; background: #eaf6ff; transition: transform 0.35s var(--curva); }
+  .nav.painel-aberto .nav__burger i:first-child { transform: translateY(4px) rotate(45deg); }
+  .nav.painel-aberto .nav__burger i:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .nav__painel { position: fixed; inset: 60px 0 0; z-index: 59; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 18px 20px calc(24px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; background: rgba(2, 6, 13, 0.97); backdrop-filter: blur(18px); opacity: 0; transform: translateY(-10px); transition: opacity 0.3s, transform 0.35s var(--curva); }
+  .nav__painel[hidden] { display: none; }
+  .nav__painel.is-aberto { opacity: 1; transform: none; }
+  .nav__painel nav { display: flex; flex-direction: column; }
+  .nav__painel .rotulo { margin: 14px 0 4px; color: #7fe1ff; }
+  .nav__painel nav a { padding: 13px 0; border-bottom: 1px solid rgba(63, 210, 255, 0.12); color: #eaf6ff; font-size: 19px; font-weight: 650; letter-spacing: -0.02em; text-decoration: none; }
+  .nav__painel-pe { display: grid; gap: 10px; }
+  .nav__painel-pe .pill { min-height: 50px; font-size: 15.5px; }
+  .wpp { bottom: calc(16px + env(safe-area-inset-bottom)); right: 14px; width: 56px; height: 56px; padding: 0; justify-content: center; }
+  .consent { bottom: calc(84px + env(safe-area-inset-bottom)); padding: 10px 14px; }
+  .consent p { font-size: 12.5px; }
+  /* cenas presas mais curtas no celular: menos rolagem para chegar ao conteúdo */
+  .servicos { height: 230svh; }
+  .moeda { height: 190svh; }
+  .passagem { height: 24svh; } .passagem--longa { height: 30svh; }
+  .bloco { padding: 64px var(--margem); }
+  .bloco__titulo { font-size: 34px; }
+  .bloco__sub { font-size: 15px; }
+  .numeros { padding: 64px var(--margem); }
+  .numeros__v { font-size: 52px; }
+  .quiz__q > button { padding: 14px 14px; min-height: 50px; }
+  .modelos__abas { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--margem)) 20px; padding: 0 var(--margem); scrollbar-width: none; }
+  .modelos__abas button { flex: 0 0 auto; }
+  .modelos__acoes { margin-top: 26px; flex-direction: column; align-items: stretch; }
+  .hero__botoes .pill, .vt .servico__links .pill { min-height: 48px; }
+  .escudos--seis { gap: 8px; }
+  .lab__demo .kpis { grid-template-columns: 1fr 1fr; }
+  .card__info p:not(.rotulo) { font-size: 14px; }
+  .final__copy { bottom: 90px; padding: 0 20px; }
+}
+
+@media (max-width: 1023px), (max-aspect-ratio: 4/5) {
+  .hero .vaga--hero { margin: 10px 8% 14px; max-height: 70vw; }
+  .nav { z-index: 90; }
+  .nav__painel { z-index: 89; }
+  html:has(.nav.painel-aberto) :is(.wpp, .consent) { display: none; }
+}

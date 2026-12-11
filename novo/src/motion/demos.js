@@ -280,6 +280,17 @@ function navTopo() {
   document.addEventListener('click', fechar);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(); });
   const nav = $('.nav');
+  const burger = $('.nav__burger'), painel = $('#navPainel');
+  const alternar = (abrir) => {
+    burger.setAttribute('aria-expanded', String(abrir));
+    burger.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+    nav.classList.toggle('painel-aberto', abrir);
+    if (abrir) { painel.hidden = false; requestAnimationFrame(() => painel.classList.add('is-aberto')); document.documentElement.style.overflow = 'hidden'; }
+    else { painel.classList.remove('is-aberto'); document.documentElement.style.overflow = ''; setTimeout(() => { if (!painel.classList.contains('is-aberto')) painel.hidden = true; }, 350); }
+  };
+  burger.addEventListener('click', (e) => { e.stopPropagation(); alternar(burger.getAttribute('aria-expanded') !== 'true'); });
+  $$('a', painel).forEach((a) => a.addEventListener('click', () => alternar(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !painel.hidden) alternar(false); });
   addEventListener('scroll', () => nav.classList.toggle('rolou', scrollY > 30), { passive: true });
 }
 

@@ -1,30 +1,32 @@
 // A águia de cromo: a malha inflada gerada por fonte/brasao.mjs, com material de metal polido que reflete o estúdio
 // (palco.js). A pose vem de fora (diretor.js): centro e altura em px de tela, giro e opacidade. A mola do cursor
 // inclina a peça na direção do mouse e passa um pouco do ponto antes de assentar.
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { REDUZIDO, TOQUE } from '../motion/ease.js';
 
-const URL_BRASAO = `${import.meta.env.BASE_URL}3d/brasao.glb`;
 
 export async function criarBrasao(palco, paleta) {
   const { THREE } = palco;
-  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(URL_BRASAO);
-  let malha = null;
-  gltf.scene.traverse((o) => { if (o.isMesh && !malha) malha = o; });
-  malha.geometry.computeBoundingBox();
-  const caixa = malha.geometry.boundingBox;
-  const altura = caixa.max.y - caixa.min.y;
-
-  malha.material = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(paleta.cromo),
-    metalness: 1,
-    roughness: 0.2,
-    envMapIntensity: 1.3,
-    iridescence: 0.1,
-    iridescenceIOR: 1.45,
-    iridescenceThicknessRange: [160, 420],
-  });
+  // O logo oficial (o ícone "Ai" da AIBeck) como uma peça 3D: a placa arredondada do ícone extrudada, com o
+  // desenho oficial nas duas faces (vidro brilhante) e a borda em metal polido que reflete o estúdio.
+  const tex = await new THREE.TextureLoader().loadAsync(`${import.meta.env.BASE_URL}3d/logo-oficial.png`);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const L = 1, R = 0.22, PROF = 0.09, BIS = 0.035;
+  const forma = new THREE.Shape();
+  forma.moveTo(R, 0); forma.lineTo(L - R, 0); forma.quadraticCurveTo(L, 0, L, R); forma.lineTo(L, L - R);
+  forma.quadraticCurveTo(L, L, L - R, L); forma.lineTo(R, L); forma.quadraticCurveTo(0, L, 0, L - R); forma.lineTo(0, R); forma.quadraticCurveTo(0, 0, R, 0);
+  const geo = new THREE.ExtrudeGeometry(forma, { depth: PROF, bevelEnabled: true, bevelThickness: BIS, bevelSize: BIS, bevelSegments: 6, curveSegments: 18 });
+  geo.translate(-L / 2, -L / 2, -PROF / 2);
+  // as faces usam x,y da forma como UV (0..1): o ícone ocupa a placa inteira; o verso não fica espelhado
+  const uv = geo.attributes.uv, pos = geo.attributes.position, nor = geo.attributes.normal;
+  geo.computeVertexNormals();
+  for (let i = 0; i < uv.count; i++) {
+    const x = pos.getX(i) + L / 2, y = pos.getY(i) + L / 2, verso = pos.getZ(i) < 0;
+    uv.setXY(i, verso ? 1 - x : x, y);
+  }
+  const face = new THREE.MeshPhysicalMaterial({ map: tex, emissiveMap: tex, emissive: new THREE.Color('#ffffff'), emissiveIntensity: 0.85, metalness: 0.15, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 0.9 });
+  const borda = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#9fd8ff'), metalness: 1, roughness: 0.16, envMapIntensity: 1.4, iridescence: 0.25, iridescenceIOR: 1.4 });
+  const malha = new THREE.Mesh(geo, [face, borda]);
+  const altura = L + BIS * 2;
   malha.frustumCulled = false;
 
   const piv = new THREE.Group(); // a pose (posição e escala)
@@ -69,10 +71,9 @@ export async function criarBrasao(palco, paleta) {
       pose.roll + Math.sin(ocioso * 0.6 + 1) * 0.02 * resp,
     );
     const op = pose.opacidade;
-    malha.material.transparent = op < 0.999;
-    malha.material.opacity = op;
+    for (const m of malha.material) { m.transparent = op < 0.999; m.opacity = op; }
     return true; // a respiração e a mola não param enquanto a peça está na tela
   });
 
-  return { pose, malha, altura, cor(c) { malha.material.color.set(c); palco.pedir(); } };
+  return { pose, malha, altura, cor(c) { malha.material[1].color.set(c); palco.pedir(); } };
 }
