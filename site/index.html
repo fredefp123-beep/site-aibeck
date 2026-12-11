@@ -31,8 +31,8 @@
   </script>
   <script src="./assets/analytics-config.js"></script>
   <script defer src="./assets/analytics.js"></script>
-  <script type="module" crossorigin src="./assets/index-DRMntVxx.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D128ZQ9v.css">
+  <script type="module" crossorigin src="./assets/index-Cb4SlVwn.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DRvg84_H.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -51,16 +51,45 @@
     <div class="abertura__barra abertura__barra--dir"></div>
     <div class="mono">
       <span class="mono__peca mono__s">A</span>
-      <span class="mono__peca mono__aguia"><i class="aguia"></i></span>
+      <span class="mono__peca mono__aguia"><img class="mono__logo" src="./logo-ai.webp" alt=""></span>
       <span class="mono__peca mono__o">K</span>
     </div>
   </div>
 
   <canvas class="palco" aria-hidden="true"></canvas>
 
-  <header class="topo">
-    <a class="topo__logo" href="#topo" aria-label="AIBeck, voltar ao início"><i class="aguia"></i></a>
-    <a class="topo__entrar link" href="#contato" data-abre-form>Solicitar proposta <span aria-hidden="true">↗</span></a>
+  <header class="nav" id="siteHeader">
+    <a class="nav__marca" href="#topo" aria-label="AIBeck, início"><img src="./logo-aibeck.webp" alt="AIBeck" width="940" height="313"><small>Connected Technology</small></a>
+    <nav class="nav__links" aria-label="Navegação principal">
+      <div class="nav__grupo">
+        <button class="nav__gatilho" type="button" aria-expanded="false">Soluções <span aria-hidden="true">⌄</span></button>
+        <div class="nav__menu nav__menu--produtos">
+          <div class="nav__intro"><span>Explore por necessidade</span><strong>O que sua empresa precisa resolver?</strong><p>Cada solução tem um caminho próprio, uma demonstração e um próximo passo.</p><a href="#orientador">Não sei por onde começar ↗</a></div>
+          <div class="nav__itens">
+            <a href="#solucoes" data-produto-ir="3"><i>◇</i><span><b>Sites &amp; Experiências 3D</b><small>Impacto visual e conversão</small></span></a>
+            <a href="#tour"><i>◈</i><span><b>CRM · AIBeck OS</b><small>Vendas, equipe e indicadores numa tela</small></span></a>
+            <a href="#ia"><i>✳</i><span><b>IA &amp; Automações</b><small>Atenda, qualifique e acompanhe</small></span></a>
+            <a href="#white-label"><i>▦</i><span><b>CRM White Label</b><small>Um CRM com a sua marca</small></span></a>
+          </div>
+        </div>
+      </div>
+      <a class="nav__link" href="#orientador">Encontre sua solução</a>
+      <div class="nav__grupo">
+        <button class="nav__gatilho" type="button" aria-expanded="false">Experimente <span aria-hidden="true">⌄</span></button>
+        <div class="nav__menu nav__menu--exp">
+          <a href="#laboratorio"><b>Laboratório interativo</b><small>Seis cenários de tecnologia</small></a>
+          <a href="#tour"><b>CRM interativo</b><small>Explore a plataforma demonstrativa</small></a>
+          <a href="#simulador"><b>Simulador de oportunidades</b><small>Explore o valor sem acompanhamento</small></a>
+          <a href="#modelos"><b>Sites navegáveis</b><small>Projetos reais entregues pela AIBeck</small></a>
+          <a href="#cases"><b>Cases</b><small>Projetos entregues pela AIBeck</small></a>
+        </div>
+      </div>
+      <a class="nav__link" href="#fundador"><i class="nav__ponto" aria-hidden="true"></i>O fundador</a>
+    </nav>
+    <div class="nav__dir">
+      <a class="nav__ig" href="https://www.instagram.com/ai.beck_/" target="_blank" rel="noopener" aria-label="Instagram oficial da AIBeck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.7" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a class="nav__pill" href="#contato" data-abre-form>Solicitar proposta ↗</a>
+    </div>
   </header>
 
   <nav class="barra" aria-label="Navegação principal">
@@ -79,7 +108,7 @@
       <li class="ladrilho" style="--l:1;--c:2"><a href="#orientador"><span>Encontre sua solução</span></a></li>
       <li class="ladrilho" style="--l:1;--c:3"><a href="#tour"><span>CRM interativo</span></a></li>
       <li class="ladrilho" style="--l:2;--c:1"><a href="#simulador"><span>Simulador</span></a></li>
-      <li class="ladrilho" style="--l:2;--c:2"><a href="#modelos"><span>Modelos de sites</span></a></li>
+      <li class="ladrilho" style="--l:2;--c:2"><a href="#modelos"><span>Sites reais</span></a></li>
       <li class="ladrilho" style="--l:2;--c:3"><a href="#laboratorio"><span>Laboratório</span></a></li>
       <li class="ladrilho" style="--l:3;--c:1"><a href="#cases"><span>Cases</span></a></li>
       <li class="ladrilho" style="--l:3;--c:2"><a href="#fundador"><span>O fundador</span></a></li>
@@ -93,15 +122,14 @@
     <!-- 1. Hero -->
     <section class="hero" id="topo" data-tema="claro" data-secao="Início" aria-label="AIBeck, tecnologia e estratégia comercial">
       <h1 class="hero__titulo" aria-label="AIBeck: sites, CRM e IA em Petrópolis. Atenda melhor. Venda mais.">
-        <span class="hero__linha">Atenda</span>
-        <span class="hero__linha">melhor.</span>
-        <span class="hero__linha">Venda mais.</span>
+        <span class="hero__linha">Atenda melhor.</span>
+        <span class="hero__linha hero__linha--grad">Venda mais.</span>
       </h1>
       <p class="hero__rotulo hero__rotulo--esq">Tecnologia + estratégia comercial</p>
       <p class="hero__rotulo hero__rotulo--dir">IA · CRM e sistemas · Sites premium</p>
       <div class="hero__lado">
         <p class="hero__texto">Criamos agentes de IA, sistemas de gestão e sites premium para sua empresa atender clientes, organizar vendas e crescer com mais controle.</p>
-        <a class="botao" href="#orientador"><span class="botao__txt" data-txt="Encontrar minha solução">Encontrar minha solução</span></a>
+        <div class="hero__botoes"><a class="pill pill--grad" href="#orientador">Encontrar minha solução ↗</a><a class="pill pill--linha" href="#modelos">Ver sites reais ↗</a></div>
       </div>
       <div class="custodia" aria-label="Quatro frentes conectadas">
         <p class="rotulo">Connected Technology</p>
@@ -113,7 +141,7 @@
     </section>
 
     <!-- 2. A casa -->
-    <section class="casa" id="casa" data-tema="claro" data-secao="A AIBeck" data-cena aria-label="A AIBeck">
+    <section class="casa" id="casa" data-tema="escuro" data-secao="A AIBeck" data-cena aria-label="A AIBeck">
       <div class="casa__palco">
       <div class="casa__colunas">
         <div class="coluna">
@@ -142,7 +170,49 @@
       </div>
     </section>
 
-    <div class="passagem" data-de="claro" data-para="escuro" style="--a: var(--hero-fundo); --b: var(--preto)" aria-hidden="true"></div>
+    <!-- 6. Guia de soluções -->
+    <section class="bloco bloco--escuro guia" id="orientador" data-tema="escuro" data-secao="Guia de soluções" aria-labelledby="guia-titulo">
+      <div class="guia__grade">
+        <div>
+          <p class="rotulo">Guia de soluções</p>
+          <h2 class="bloco__titulo" id="guia-titulo">Tecnologia é o meio.<br><em>Seu resultado é o foco.</em></h2>
+          <p class="bloco__sub">Responda três perguntas. Indicamos por onde começar e mostramos a experiência certa, sem precisar entender de sistemas ou inteligência artificial.</p>
+          <ol class="guia__etapas"><li>Entender seu negócio</li><li>Identificar a prioridade</li><li>Recomendar um caminho</li></ol>
+        </div>
+        <div class="quiz" data-quiz>
+          <p class="rotulo quiz__passo" data-quiz-passo>Passo 01 / 03</p>
+          <div class="quiz__q" data-q="0">
+            <h3>Qual é o tipo da sua empresa?</h3>
+            <p>Vamos adaptar a recomendação ao contexto do seu negócio.</p>
+            <button type="button" data-r="loja">Loja ou e-commerce</button><button type="button" data-r="clinica">Clínica ou consultório</button><button type="button" data-r="b2b">Serviços ou empresa B2B</button><button type="button" data-r="outro">Outro tipo de negócio</button>
+          </div>
+          <div class="quiz__q" data-q="1" hidden>
+            <h3>O que mais está travando seu crescimento?</h3>
+            <p>Escolha o problema que merece atenção primeiro.</p>
+            <button type="button" data-r="atendimento">Demoro para atender e acompanhar contatos</button><button type="button" data-r="vendas">Falta organização das vendas e da equipe</button><button type="button" data-r="presenca">Minha presença digital não gera confiança</button><button type="button" data-r="sistemas">Meus sistemas e processos não se conversam</button>
+          </div>
+          <div class="quiz__q" data-q="2" hidden>
+            <h3>Em que momento você está?</h3>
+            <p>Isso nos ajuda a indicar o próximo passo comercial.</p>
+            <button type="button" data-r="agora">Quero resolver isso agora</button><button type="button" data-r="30">Quero começar nos próximos 30 dias</button><button type="button" data-r="pesquisa">Estou conhecendo possibilidades</button>
+          </div>
+          <div class="quiz__q quiz__fim" data-q="3" hidden>
+            <p class="rotulo">Sua recomendação</p>
+            <h3 data-quiz-titulo>Vamos por aqui.</h3>
+            <p data-quiz-texto></p>
+            <p class="quiz__aviso">Orientação inicial, não diagnóstico técnico.</p>
+            <div class="quiz__acoes">
+              <a class="botao botao--mini" href="#contato" data-abre-form data-quiz-produto><span class="botao__txt" data-txt="Solicitar proposta">Solicitar proposta</span></a>
+              <a class="link" href="#tour" data-quiz-demo>Explorar demonstração</a>
+              <a class="link" href="https://wa.me/5524992239947?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20AIBeck." target="_blank" rel="noopener">Prefere WhatsApp?</a>
+            </div>
+          </div>
+          <div class="quiz__pe"><button type="button" class="link" data-quiz-voltar>← Voltar</button><span>Sem cadastro para testar</span><button type="button" class="link" data-quiz-reset>Recomeçar ↺</button></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="passagem passagem--curta" data-de="escuro" data-para="escuro" style="--a: var(--hero-fundo); --b: var(--preto)" aria-hidden="true"></div>
 
     <!-- 3. As quatro frentes -->
     <section class="servicos" id="solucoes" data-tema="escuro" data-secao="Soluções" data-cena aria-labelledby="servicos-titulo">
@@ -177,35 +247,49 @@
           </h2>
           <p class="servicos__fecho">Cada solução tem um caminho próprio, uma demonstração e um próximo passo.</p>
         </div>
-        <div class="servicos__lista">
-          <article class="servico" data-lado="esq">
-            <span class="servico__selo" aria-hidden="true"><svg viewBox="0 0 40 46"><path d="M3 3h34v19c0 11-8 18-17 21C11 40 3 33 3 22z"/><path class="g" d="M11 14h18v13H11zM11 18h18M15 31h10"/></svg></span>
-            <h3 class="servico__titulo">Sites premium</h3>
-            <p>Seu site não precisa apenas existir: precisa causar impacto. Sites institucionais, lojas virtuais e experiências 3D com visual premium, navegação clara e foco no próximo contato.</p>
-            <p class="servico__para rotulo">Para marcas que precisam de presença à altura do que oferecem</p>
-            <p class="servico__links"><a class="link" href="#modelos">Ver modelos</a><a class="link" href="#contato" data-abre-form data-produto="Sites premium">Quero um site assim</a></p>
-          </article>
-          <article class="servico" data-lado="dir">
-            <span class="servico__selo" aria-hidden="true"><svg viewBox="0 0 40 46"><path d="M3 3h34v19c0 11-8 18-17 21C11 40 3 33 3 22z"/><path class="g" d="M12 29V21M18 29V15M24 29v-6M30 29V18"/></svg></span>
-            <h3 class="servico__titulo">CRM · AIBeck OS</h3>
-            <p>O CRM que mostra o que fazer a seguir: contatos, funil de vendas, equipe e indicadores numa só tela, com a IA e as automações trabalhando junto.</p>
-            <p class="servico__para rotulo">Funil de vendas · Atendimento com IA · BI · Automações</p>
-            <p class="servico__links"><a class="link" href="#tour">Teste o AIBeck OS agora</a></p>
-          </article>
-          <article class="servico" data-lado="esq">
-            <span class="servico__selo" aria-hidden="true"><svg viewBox="0 0 40 46"><path d="M3 3h34v19c0 11-8 18-17 21C11 40 3 33 3 22z"/><path class="g" d="M20 12l2.4 5.6L28 20l-5.6 2.4L20 28l-2.4-5.6L12 20l5.6-2.4z"/></svg></span>
-            <h3 class="servico__titulo">IA &amp; Automações</h3>
-            <p>Nenhuma conversa deveria terminar em oportunidade esquecida. Agentes de IA e fluxos que agilizam respostas e encaminham cada cliente para a próxima etapa, com a supervisão que sua operação precisa.</p>
-            <p class="servico__para rotulo">Para quem recebe muitos contatos: clínicas, lojas e serviços</p>
-            <p class="servico__links"><a class="link" href="#ia">Ver IA em ação</a><a class="link" href="#contato" data-abre-form data-produto="Agentes de IA">Quero automatizar</a></p>
-          </article>
-          <article class="servico" data-lado="dir">
-            <span class="servico__selo" aria-hidden="true"><svg viewBox="0 0 40 46"><path d="M3 3h34v19c0 11-8 18-17 21C11 40 3 33 3 22z"/><path class="g" d="M13 14h14v14H13zM17 19h6M17 23h4"/></svg></span>
-            <h3 class="servico__titulo">CRM White Label</h3>
-            <p>Seu CRM, sua marca. Uma experiência de gestão comercial que ganha o nome e a identidade da sua empresa, para usar ou oferecer à sua carteira.</p>
-            <p class="servico__para rotulo">Identidade própria · CRM e pipeline · Personalizável</p>
-            <p class="servico__links"><a class="link" href="#white-label">Ver prévia interativa</a><a class="link" href="#contato" data-abre-form data-produto="White-label">Quero um CRM com minha marca</a></p>
-          </article>
+        <div class="vitrine" data-vitrine>
+          <div class="vitrine__texto">
+            <p class="rotulo vitrine__contador"><b data-vt-n>01</b> / 04 · <span data-vt-tag>CRM · BI</span></p>
+            <div class="vitrine__slides">
+              <article class="vt" data-vt="0"><h3>CRM · <em>AIBeck OS</em></h3><p>O CRM que mostra o que fazer a seguir: contatos, funil de vendas, equipe e indicadores numa só tela, com a IA e as automações trabalhando junto.</p><p class="servico__links"><a class="pill pill--grad" href="#tour">Testar o AIBeck OS ↗</a></p></article>
+              <article class="vt" data-vt="1" hidden><h3>Agentes de <em>IA</em></h3><p>Nenhuma conversa deveria terminar em oportunidade esquecida. Agentes que respondem, qualificam e encaminham cada cliente, com a supervisão que sua operação precisa.</p><p class="servico__links"><a class="pill pill--grad" href="#ia">Ver IA em ação ↗</a><a class="pill pill--linha" href="#contato" data-abre-form data-produto="Agentes de IA">Quero automatizar ↗</a></p></article>
+              <article class="vt" data-vt="2" hidden><h3>Integrações &amp; <em>white label</em></h3><p>WhatsApp, formulários, CRM e agendas conectados. E um CRM que ganha o nome e a identidade da sua empresa, para usar ou oferecer à sua carteira.</p><p class="servico__links"><a class="pill pill--grad" href="#white-label">Ver prévia white label ↗</a><a class="pill pill--linha" href="#laboratorio">Laboratório ↗</a></p></article>
+              <article class="vt" data-vt="3" hidden><h3>Sites <em>premium</em></h3><p>Seu site não precisa apenas existir: precisa causar impacto. Sites institucionais, lojas virtuais e experiências 3D com navegação clara e foco no próximo contato.</p><p class="servico__links"><a class="pill pill--grad" href="#modelos">Ver sites reais ↗</a><a class="pill pill--linha" href="#contato" data-abre-form data-produto="Sites premium">Quero um site assim ↗</a></p></article>
+            </div>
+            <div class="vitrine__abas" role="tablist" aria-label="Produtos">
+              <button type="button" role="tab" aria-selected="true" data-vt-ir="0"><small>01</small>CRM &amp; BI<i></i></button>
+              <button type="button" role="tab" aria-selected="false" data-vt-ir="1"><small>02</small>Agentes IA<i></i></button>
+              <button type="button" role="tab" aria-selected="false" data-vt-ir="2"><small>03</small>Integrações<i></i></button>
+              <button type="button" role="tab" aria-selected="false" data-vt-ir="3"><small>04</small>Sites premium<i></i></button>
+              <button type="button" class="vitrine__pausa" data-vt-pausa aria-label="Pausar">II</button>
+            </div>
+          </div>
+          <div class="vitrine__palco" aria-hidden="true">
+            <div class="janela" data-vt-janela="0">
+              <div class="janela__barra"><i></i><i></i><i></i><span>AIBeck OS · Command workspace</span><em>● simulação</em></div>
+              <div class="janela__corpo janela__corpo--os">
+                <div class="j__lado"><b>AIBeck <em>OS</em></b><span class="on">Visão geral</span><span>Pipeline</span><span>Inteligência</span><span>Automações</span><span>Equipe</span></div>
+                <div class="j__main"><p class="j__tit">Visão 360° da operação.</p>
+                  <div class="j__kpis"><span><small>Receita</small><b>R$ 482k</b><em>↗ 18,6%</em></span><span><small>Pipeline</small><b>R$ 1,2M</b><em>↗ 12,3%</em></span><span><small>Conversão</small><b>24,8%</b><em>↗ 3,4 pp</em></span><span><small>Negócios</small><b>148</b><em>↗ 22 novos</em></span></div>
+                  <div class="j__graf"><svg viewBox="0 0 300 110" preserveAspectRatio="none"><path class="l1" d="M0 95 L30 88 L60 90 L90 78 L120 80 L150 64 L180 60 L210 44 L240 38 L270 24 L300 16"/><path class="l2" d="M0 100 L30 97 L60 92 L90 88 L120 86 L150 78 L180 72 L210 66 L240 58 L270 50 L300 44"/></svg><div class="j__barras"><i style="--v:40"></i><i style="--v:62"></i><i style="--v:48"></i><i style="--v:76"></i><i style="--v:70"></i><i style="--v:88"></i><i style="--v:96"></i></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="janela" data-vt-janela="1" hidden>
+              <div class="janela__barra"><i></i><i></i><i></i><span>AIBeck Intelligence · WhatsApp</span><em>● online</em></div>
+              <div class="janela__corpo janela__corpo--chat"><p class="b b--c">Oi! Queria conhecer os serviços e saber sobre valores.</p><p class="b b--ia">Claro! Qual solução você procura: CRM, IA ou automação?</p><p class="b b--c">Preciso automatizar o atendimento.</p><p class="b b--ia">Perfeito. Vou entender seu cenário e preparar tudo para nossa equipe.</p></div>
+            </div>
+            <div class="janela" data-vt-janela="2" hidden>
+              <div class="janela__barra"><i></i><i></i><i></i><span>AIBeck Connection Engine</span><em>● 4 módulos</em></div>
+              <div class="janela__corpo janela__corpo--fluxo"><span><small>WhatsApp</small>Origem do contato</span><i></i><span><small>Agente IA</small>Qualificação 24h</span><i></i><span><small>CRM</small>Oportunidades</span><i></i><span><small>Automação</small>Próximas ações</span></div>
+            </div>
+            <div class="janela janela--site" data-vt-janela="3" hidden>
+              <div class="janela__barra"><i></i><i></i><i></i><span>grupointegralfocus.com.br</span><em>● no ar</em></div>
+              <div class="janela__corpo janela__corpo--site"><img src="./cases/integral-full.webp" alt="" loading="lazy"></div>
+            </div>
+            <div class="flut flut--a"><small>Receita</small><b data-vt-fa>R$ 482 mil</b><em data-vt-fa2>↗ 18,6% no período</em></div>
+            <div class="flut flut--b"><i></i><b data-vt-fb>+28 oportunidades</b><small data-vt-fb2>Comercial / tempo real</small></div>
+          </div>
         </div>
       <div class="ticker" aria-label="O que conectamos">
         <div class="ticker__fita"></div>
@@ -217,7 +301,7 @@
     <section class="bloco bloco--escuro tour" id="tour" data-tema="escuro" data-secao="AIBeck OS" aria-labelledby="tour-titulo">
       <div class="bloco__topo">
         <p class="rotulo">AIBeck OS · ambiente de experiência</p>
-        <h2 class="bloco__titulo" id="tour-titulo">Atendimento, vendas<br>e gestão numa tela</h2>
+        <h2 class="bloco__titulo" id="tour-titulo">Atendimento, vendas<br>e gestão <em>numa tela</em></h2>
         <p class="bloco__sub">Escolha um segmento e teste o CRM, o atendimento, os indicadores e as automações. É uma demonstração interativa do que podemos desenvolver.</p>
       </div>
       <div class="segmentos" role="radiogroup" aria-label="Escolha seu segmento">
@@ -258,7 +342,7 @@
       <div class="ia__grade">
         <div>
           <p class="rotulo">Inteligência artificial &amp; automações</p>
-          <h2 class="bloco__titulo" id="ia-titulo">Nenhuma conversa<br>esquecida</h2>
+          <h2 class="bloco__titulo" id="ia-titulo">Nenhuma conversa<br><em>esquecida</em></h2>
           <p class="bloco__sub">Agentes de IA para responder, qualificar, direcionar e acompanhar contatos com a linguagem e o contexto do seu negócio, complementando sua equipe humana.</p>
           <div class="cenarios" role="tablist" aria-label="Escolha um cenário">
             <button type="button" role="tab" aria-selected="true" data-cena-ia="novo">Novo contato</button>
@@ -284,7 +368,7 @@
       <div class="ia__grade">
         <div>
           <p class="rotulo">CRM White Label</p>
-          <h2 class="bloco__titulo" id="wl-titulo">Seu CRM.<br>Sua marca.</h2>
+          <h2 class="bloco__titulo" id="wl-titulo">Seu CRM.<br><em>Sua marca.</em></h2>
           <p class="bloco__sub">Uma experiência de gestão comercial que pode ganhar o nome e a identidade da sua empresa. Explore a prévia antes de conversar sobre o seu projeto.</p>
           <label class="wl__campo">Nome da sua plataforma<input data-wl-nome maxlength="24" value="Minha Empresa"></label>
           <p class="rotulo wl__rot">Escolha sua identidade</p>
@@ -348,7 +432,7 @@
             <p class="dia__nota">Não equivale a receita recuperável. O cálculo mostra o valor nominal estimado; não prevê vendas recuperadas, receita adicional ou lucro.</p>
           </div>
         </div>
-        <h2 class="lastro__titulo" id="lastro-titulo"><span>Quanto vale</span> <span>o que não se</span> <span>acompanha?</span></h2>
+        <h2 class="lastro__titulo" id="lastro-titulo"><span>Quanto vale</span> <span>o que não se</span> <span><em>acompanha?</em></span></h2>
         <div class="lastro__pe">
           <a class="botao" href="#contato" data-abre-form><span class="botao__txt" data-txt="Quero entender minhas oportunidades">Quero entender minhas oportunidades</span></a>
           <p>Você não precisa confiar numa promessa de crescimento. Comece entendendo a dimensão do que pode estar ficando sem acompanhamento.</p>
@@ -356,67 +440,23 @@
       </div>
     </section>
 
-    <!-- 6. Guia de soluções -->
-    <section class="bloco guia" id="orientador" data-tema="claro" data-secao="Guia de soluções" aria-labelledby="guia-titulo">
-      <div class="guia__grade">
-        <div>
-          <p class="rotulo">Guia de soluções</p>
-          <h2 class="bloco__titulo" id="guia-titulo">Tecnologia é o meio.<br>Seu resultado é o foco.</h2>
-          <p class="bloco__sub">Responda três perguntas. Indicamos por onde começar e mostramos a experiência certa, sem precisar entender de sistemas ou inteligência artificial.</p>
-          <ol class="guia__etapas"><li>Entender seu negócio</li><li>Identificar a prioridade</li><li>Recomendar um caminho</li></ol>
-        </div>
-        <div class="quiz" data-quiz>
-          <p class="rotulo quiz__passo" data-quiz-passo>Passo 01 / 03</p>
-          <div class="quiz__q" data-q="0">
-            <h3>Qual é o tipo da sua empresa?</h3>
-            <p>Vamos adaptar a recomendação ao contexto do seu negócio.</p>
-            <button type="button" data-r="loja">Loja ou e-commerce</button><button type="button" data-r="clinica">Clínica ou consultório</button><button type="button" data-r="b2b">Serviços ou empresa B2B</button><button type="button" data-r="outro">Outro tipo de negócio</button>
-          </div>
-          <div class="quiz__q" data-q="1" hidden>
-            <h3>O que mais está travando seu crescimento?</h3>
-            <p>Escolha o problema que merece atenção primeiro.</p>
-            <button type="button" data-r="atendimento">Demoro para atender e acompanhar contatos</button><button type="button" data-r="vendas">Falta organização das vendas e da equipe</button><button type="button" data-r="presenca">Minha presença digital não gera confiança</button><button type="button" data-r="sistemas">Meus sistemas e processos não se conversam</button>
-          </div>
-          <div class="quiz__q" data-q="2" hidden>
-            <h3>Em que momento você está?</h3>
-            <p>Isso nos ajuda a indicar o próximo passo comercial.</p>
-            <button type="button" data-r="agora">Quero resolver isso agora</button><button type="button" data-r="30">Quero começar nos próximos 30 dias</button><button type="button" data-r="pesquisa">Estou conhecendo possibilidades</button>
-          </div>
-          <div class="quiz__q quiz__fim" data-q="3" hidden>
-            <p class="rotulo">Sua recomendação</p>
-            <h3 data-quiz-titulo>Vamos por aqui.</h3>
-            <p data-quiz-texto></p>
-            <p class="quiz__aviso">Orientação inicial, não diagnóstico técnico.</p>
-            <div class="quiz__acoes">
-              <a class="botao botao--mini" href="#contato" data-abre-form data-quiz-produto><span class="botao__txt" data-txt="Solicitar proposta">Solicitar proposta</span></a>
-              <a class="link" href="#tour" data-quiz-demo>Explorar demonstração</a>
-              <a class="link" href="https://wa.me/5524992239947?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20AIBeck." target="_blank" rel="noopener">Prefere WhatsApp?</a>
-            </div>
-          </div>
-          <div class="quiz__pe"><button type="button" class="link" data-quiz-voltar>← Voltar</button><span>Sem cadastro para testar</span><button type="button" class="link" data-quiz-reset>Recomeçar ↺</button></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. Modelos de sites -->
-    <section class="bloco modelos" id="modelos" data-tema="claro" data-secao="Modelos de sites" aria-labelledby="modelos-titulo">
+    <!-- 7. Sites reais navegáveis -->
+    <section class="bloco bloco--escuro modelos" id="modelos" data-tema="escuro" data-secao="Sites reais" aria-labelledby="modelos-titulo">
       <div class="bloco__topo bloco__topo--centro">
-        <p class="rotulo">AIBeck Digital Studio · 4 modelos navegáveis</p>
-        <h2 class="bloco__titulo" id="modelos-titulo">Quatro modelos.<br>Uma direção para cada negócio.</h2>
-        <p class="bloco__sub">Advocacia, teatro musical, consultoria odontológica e paróquia. Cada modelo tem visual, narrativa e experiência próprios.</p>
+        <p class="rotulo">AIBeck Digital Studio · sites no ar</p>
+        <h2 class="bloco__titulo" id="modelos-titulo">Navegue em sites<br><em>que já entregamos</em></h2>
+        <p class="bloco__sub">Não são maquetes: são os sites reais, rodando agora. Role, clique e veja no computador e no celular.</p>
       </div>
-      <div class="modelos__abas" role="tablist" aria-label="Modelos">
-        <button type="button" role="tab" aria-selected="true" data-modelo="advocacia">Advocacia</button>
-        <button type="button" role="tab" aria-selected="false" data-modelo="coral">Teatro</button>
-        <button type="button" role="tab" aria-selected="false" data-modelo="clinicas">Clínicas</button>
-        <button type="button" role="tab" aria-selected="false" data-modelo="paroquia">Paróquia</button>
+      <div class="modelos__abas" role="tablist" aria-label="Sites">
+        <button type="button" role="tab" aria-selected="true" data-site="https://paroquia-sao-judas-tadeu-mosela.netlify.app/">Paróquia São Judas Tadeu</button>
+        <button type="button" role="tab" aria-selected="false" data-site="https://grupointegralfocus.com.br/">Integral Focus</button>
+        <button type="button" role="tab" aria-selected="false" data-site="https://oficialdoremi.com.br/">Grupo Ré Mi</button>
       </div>
       <div class="modelos__vitrine">
-        <figure class="modelos__desk"><img data-modelo-desk src="./portfolio/prints/advocacia-desktop.webp" alt="Modelo de site de advocacia no computador" loading="lazy" width="1440" height="900"></figure>
-        <figure class="modelos__cel"><img data-modelo-cel src="./portfolio/prints/advocacia-mobile.webp" alt="Modelo de site de advocacia no celular" loading="lazy"></figure>
+        <div class="modelos__desk"><div class="janela__barra"><i></i><i></i><i></i><span data-site-url>paroquia-sao-judas-tadeu-mosela.netlify.app</span></div><div class="modelos__tela" data-tela-desk></div></div>
+        <div class="modelos__cel"><div class="modelos__tela" data-tela-cel></div></div>
       </div>
-      <p class="modelos__acoes"><a class="botao botao--mini" data-modelo-link href="/portfolio/advocacia/" target="_blank" rel="noopener"><span class="botao__txt" data-txt="Abrir modelo navegável">Abrir modelo navegável</span></a><a class="link" href="/experiencias.html">Explorar vitrine completa ↗</a></p>
-      <p class="bloco__nota">Modelos baseados em projetos entregues, com marcas fictícias.</p>
+      <p class="modelos__acoes"><a class="pill pill--grad" data-site-link href="https://paroquia-sao-judas-tadeu-mosela.netlify.app/" target="_blank" rel="noopener">Abrir o site em nova aba ↗</a><a class="pill pill--linha" href="/experiencias.html">Ver também os modelos conceito ↗</a></p>
     </section>
 
     <!-- 8. Laboratório: seis produtos em escudos -->
@@ -424,7 +464,7 @@
       <div class="cofre__topo">
         <p class="rotulo cofre__lado">Laboratório interativo</p>
         <div class="cofre__meio">
-          <h2 class="cofre__titulo" id="cofre-titulo">Veja como<br>funciona</h2>
+          <h2 class="cofre__titulo" id="cofre-titulo">Veja como<br><em>funciona</em></h2>
           <div class="cofre__sub">
             <p>Seis produtos do nosso laboratório. Clique em cada um, teste e descubra possibilidades para a sua empresa. Os cenários usam dados simulados.</p>
           </div>
@@ -446,7 +486,7 @@
     <!-- 9. Próximo passo -->
     <section class="bloco proximo" id="proximo-passo" data-tema="claro" data-secao="Próximo passo" aria-labelledby="proximo-titulo">
       <p class="rotulo">Você viu a experiência. Agora leve para a sua empresa.</p>
-      <h2 class="bloco__titulo" id="proximo-titulo">O próximo passo é<br>uma operação de verdade</h2>
+      <h2 class="bloco__titulo" id="proximo-titulo">O próximo passo é<br><em>uma operação de verdade</em></h2>
       <p class="bloco__sub">Conte como sua empresa atende, vende e acompanha clientes. Nós desenhamos o caminho entre CRM, integrações, agentes de IA e dashboards.</p>
       <a class="botao" href="#contato" data-abre-form><span class="botao__txt" data-txt="Montar meu projeto AIBeck">Montar meu projeto AIBeck</span></a>
     </section>
@@ -457,7 +497,7 @@
         <figure class="fundador__foto"><img src="./assets/fundador-frederico.webp" alt="Frederico Beck, fundador da AIBeck" loading="lazy" width="820" height="973"><figcaption><b>Frederico Beck</b><span class="rotulo">Fundador da AIBeck</span></figcaption></figure>
         <div>
           <p class="rotulo">Quem está por trás da AIBeck · Pessoas. Processos. Tecnologia.</p>
-          <h2 class="bloco__titulo" id="fundador-titulo">Negócios crescem quando<br>tudo se conecta</h2>
+          <h2 class="bloco__titulo" id="fundador-titulo">Negócios crescem quando<br><em>tudo se conecta</em></h2>
           <p class="fundador__txt">Sou Frederico Beck. Construí minha carreira no comercial: comecei na prospecção, cheguei à liderança de equipes de vendas e hoje estruturo operações que unem prospecção ativa e atendimento de quem chega até a empresa. Sou formado em Gestão Comercial e em Marketing, com MBAs em Gestão Comercial e em Liderança de Equipes.</p>
           <p class="fundador__txt">Nessa rotina vi o mesmo problema se repetir em empresa após empresa: ferramenta não falta, falta transformar informação em ação. Criei a AIBeck para unir essa visão de quem vive o comercial ao desenvolvimento de tecnologia. IA, CRM, automações e sites pensados por quem já esteve do lado de quem vende.</p>
           <ul class="pilares">
@@ -472,64 +512,45 @@
     </section>
 
     <!-- 11. Cases -->
-    <section class="bloco cases" id="cases" data-tema="claro" data-secao="Cases" aria-labelledby="cases-titulo">
+    <section class="bloco bloco--escuro cases" id="cases" data-tema="escuro" data-secao="Cases" aria-labelledby="cases-titulo">
       <div class="bloco__topo">
         <p class="rotulo">Cases · projetos entregues</p>
-        <h2 class="bloco__titulo" id="cases-titulo">Projetos que já<br>estão rodando</h2>
-        <p class="bloco__sub">Sites, CRMs e sistemas que saíram do papel. Onde o cliente pediu, o nome fica preservado; o trabalho, não.</p>
+        <h2 class="bloco__titulo" id="cases-titulo">Projetos que já<br><em>estão rodando</em></h2>
       </div>
-      <ul class="cases__lista">
-        <li class="case case--grande">
-          <figure class="case__tela"><img src="./cases/paroquia.webp" alt="Site da Paróquia São Judas Tadeu, Petrópolis" loading="lazy" width="1200" height="750"></figure>
-          <p class="rotulo">Site institucional cinematográfico</p><h3>Paróquia São Judas Tadeu</h3>
-          <p>Petrópolis. Horários de missa, sacramentos, pastorais e contato da secretaria numa navegação com filme de drone preso à rolagem.</p>
-        </li>
-        <li class="case case--grande">
-          <figure class="case__tela"><img src="./cases/integral.webp" alt="Site da Integral Focus" loading="lazy" width="1200" height="750"></figure>
-          <p class="rotulo">Site premium · gestão para negócios de saúde</p><h3>Integral Focus</h3>
-          <p>Métodos, simulador de resultados e área do cliente num site que transforma visita em conversa com a consultoria.</p>
-        </li>
-        <li class="case">
-          <figure class="case__tela"><img src="./cases/aek.webp" alt="Tela de acesso do sistema AEK Locações" loading="lazy" width="1200" height="750"></figure>
-          <p class="rotulo">Sistema sob medida</p><h3>AEK Locações</h3>
-          <p>Controle de locação de consultórios com agenda por sala, perfis de admin, secretária e profissional e registro de acessos (LGPD).</p>
-        </li>
-        <li class="case">
-          <figure class="case__tela"><img src="./cases/acomp.webp" alt="Tela de acesso do sistema de acompanhamento" loading="lazy" width="1200" height="750"></figure>
-          <p class="rotulo">Da planilha ao sistema</p><h3>Sistema de acompanhamento</h3>
-          <p>Uma rotina que vivia em planilhas ganhou login, etapas, responsáveis e indicadores num só lugar, com os dados do cliente preservados.</p>
-        </li>
-        <li class="case">
-          <div class="case__tela case__tela--ilustra case__tela--crm" aria-hidden="true">
-            <div class="il__barra"><i></i><i></i><i></i></div>
-            <div class="il__crm"><div><small>Entrada</small><span></span><span></span><span></span></div><div><small>Contato</small><span></span><span></span></div><div><small>Proposta</small><span></span><span></span></div><div><small>Fechado</small><span></span></div></div>
-          </div>
-          <p class="rotulo">CRM white label · tela ilustrativa</p><h3>CRM para consultoria</h3>
-          <p>CRM com a marca da consultoria, com atendimento pelo WhatsApp, pronto para ela oferecer à própria carteira de clínicas.</p>
-        </li>
-        <li class="case">
-          <div class="case__tela case__tela--ilustra case__tela--marcenaria" aria-hidden="true">
-            <div class="il__barra"><i></i><i></i><i></i></div>
-            <div class="il__planejador"><div class="il__sala"><b></b><b></b><b></b><b></b></div><div class="il__pecas"><span>Armário</span><span>Bancada</span><span>Nicho</span><span>Painel</span></div></div>
-          </div>
-          <p class="rotulo">Site + planejador 3D · tela ilustrativa</p><h3>Marcenaria de planejados</h3>
-          <p>Site com planejador 3D em que o visitante monta os móveis antes de pedir o orçamento.</p>
-        </li>
-        <li class="case">
-          <div class="case__tela case__tela--ilustra case__tela--central" aria-hidden="true">
-            <div class="il__barra"><i></i><i></i><i></i></div>
-            <div class="il__central"><div class="il__kpi"><b></b><b></b><b></b></div><ul><li><em>Financeiro</em><span></span></li><li><em>RH · DP</em><span></span></li><li><em>Patrimônio</em><span></span></li><li><em>Documentos</em><span></span></li></ul></div>
-          </div>
-          <p class="rotulo">Central de demandas · tela ilustrativa</p><h3>Instituição com várias unidades</h3>
-          <p>Orçamento, resultado e demandas por setor num só sistema, com acompanhamento da gestão e relatórios.</p>
-        </li>
-      </ul>
+      <div class="carrossel" data-carrossel>
+        <div class="carrossel__palco">
+          <figure class="cs" data-cs><div class="cs__tela cs__tela--rola"><img src="./cases/paroquia-full.webp" alt="Site da Paróquia São Judas Tadeu" loading="lazy"></div></figure>
+          <figure class="cs" data-cs hidden><div class="cs__tela cs__tela--rola"><img src="./cases/integral-full.webp" alt="Site da Integral Focus" loading="lazy"></div></figure>
+          <figure class="cs" data-cs hidden><div class="cs__tela cs__tela--rola"><img src="./cases/doremi-full.webp" alt="Site do Grupo Ré Mi" loading="lazy"></div></figure>
+          <figure class="cs" data-cs hidden><div class="cs__tela"><img src="./cases/aek.webp" alt="Tela de acesso do sistema AEK Locações" loading="lazy"></div></figure>
+          <figure class="cs" data-cs hidden><div class="cs__tela"><img src="./cases/acomp.webp" alt="Tela de acesso do sistema de acompanhamento" loading="lazy"></div></figure>
+          <figure class="cs" data-cs hidden><div class="cs__tela case__tela--ilustra" aria-hidden="true"><div class="il__barra"><i></i><i></i><i></i></div><div class="il__crm"><div><small>Entrada</small><span></span><span></span><span></span></div><div><small>Contato</small><span></span><span></span></div><div><small>Proposta</small><span></span><span></span></div><div><small>Fechado</small><span></span></div></div></div></figure>
+          <figure class="cs" data-cs hidden><div class="cs__tela case__tela--ilustra case__tela--marcenaria" aria-hidden="true"><div class="il__barra"><i></i><i></i><i></i></div><div class="il__planejador"><div class="il__sala"><b></b><b></b><b></b><b></b></div><div class="il__pecas"><span>Armário</span><span>Bancada</span><span>Nicho</span><span>Painel</span></div></div></div></figure>
+          <figure class="cs" data-cs hidden><div class="cs__tela case__tela--ilustra case__tela--central" aria-hidden="true"><div class="il__barra"><i></i><i></i><i></i></div><div class="il__central"><div class="il__kpi"><b></b><b></b><b></b></div><ul><li><em>Financeiro</em><span></span></li><li><em>RH · DP</em><span></span></li><li><em>Patrimônio</em><span></span></li><li><em>Documentos</em><span></span></li></ul></div></div></figure>
+        </div>
+        <div class="carrossel__info" aria-live="polite">
+          <p class="rotulo" data-cs-tipo></p>
+          <h3 data-cs-nome></h3>
+          <p data-cs-txt></p>
+          <p class="carrossel__n"><b data-cs-n>01</b> / 08</p>
+        </div>
+        <ol class="carrossel__lista" data-cs-lista>
+          <li><button type="button" data-tipo="Site institucional cinematográfico" data-txt="Petrópolis. Horários de missa, sacramentos, pastorais e contato da secretaria numa navegação com filme de drone preso à rolagem.">Paróquia São Judas Tadeu<i></i></button></li>
+          <li><button type="button" data-tipo="Site premium · gestão para negócios de saúde" data-txt="Métodos, simulador de resultados e área do cliente num site que transforma visita em conversa com a consultoria.">Integral Focus<i></i></button></li>
+          <li><button type="button" data-tipo="Site institucional · música e espetáculos" data-txt="Espetáculos, escola e pedido de contratação num site com cara de palco, galeria e imprensa.">Grupo Ré Mi<i></i></button></li>
+          <li><button type="button" data-tipo="Sistema sob medida" data-txt="Controle de locação de consultórios com agenda por sala, perfis de admin, secretária e profissional e registro de acessos (LGPD).">AEK Locações<i></i></button></li>
+          <li><button type="button" data-tipo="Da planilha ao sistema" data-txt="Uma rotina que vivia em planilhas ganhou login, etapas, responsáveis e indicadores num só lugar, com os dados do cliente preservados.">Sistema de acompanhamento<i></i></button></li>
+          <li><button type="button" data-tipo="CRM white label · tela ilustrativa" data-txt="CRM com a marca da consultoria, com atendimento pelo WhatsApp, pronto para ela oferecer à própria carteira de clientes.">CRM para consultoria<i></i></button></li>
+          <li><button type="button" data-tipo="Site + planejador 3D · tela ilustrativa" data-txt="Site com planejador 3D em que o visitante monta os móveis antes de pedir o orçamento.">Marcenaria de planejados<i></i></button></li>
+          <li><button type="button" data-tipo="Central de demandas · tela ilustrativa" data-txt="Orçamento, resultado e demandas por setor num só sistema, com acompanhamento da gestão e relatórios.">Instituição com várias unidades<i></i></button></li>
+        </ol>
+      </div>
     </section>
 
     <!-- 12. Instagram -->
     <section class="bloco insta" id="instagram" data-tema="claro" data-secao="Bastidores" aria-labelledby="insta-titulo">
       <p class="rotulo">Beyond the screen · Connected Technology</p>
-      <h2 class="bloco__titulo" id="insta-titulo">A tecnologia impressiona.<br>O que criamos, também.</h2>
+      <h2 class="bloco__titulo" id="insta-titulo">A tecnologia impressiona.<br><em>O que criamos, também.</em></h2>
       <p class="bloco__sub">Conheça os bastidores da AIBeck, novas experiências digitais e ideias sobre inteligência comercial, design e tecnologia.</p>
       <p class="modelos__acoes"><a class="botao botao--mini" href="https://www.instagram.com/ai.beck_/" target="_blank" rel="noopener"><span class="botao__txt" data-txt="Visitar Instagram">Visitar Instagram</span></a><a class="link" href="#modelos">Ver modelos de sites</a></p>
     </section>
@@ -537,7 +558,7 @@
     <!-- 13. Fecho e rodapé -->
     <footer class="fecho" id="contato" data-tema="escuro" data-secao="Contato" aria-labelledby="fecho-titulo">
       <div class="fecho__corpo">
-        <h2 class="fecho__titulo" id="fecho-titulo">Vamos desenhar<br>a próxima fase</h2>
+        <h2 class="fecho__titulo" id="fecho-titulo">Vamos desenhar<br><em>a próxima fase</em></h2>
         <div class="fecho__lado">
           <p>Compartilhe seu desafio. Você recebe um primeiro direcionamento para atendimento, vendas, gestão ou presença digital.</p>
           <div class="fecho__botoes">

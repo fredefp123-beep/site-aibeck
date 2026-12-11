@@ -15,7 +15,7 @@ export function linhas(el, { tipo = 'lines' } = {}) {
   return {
     el,
     get dentro() { return dentro; },
-    entrar(atraso = 0, dur = 1.1, passo = 0.085) {
+    entrar(atraso = 0, dur = 0.7, passo = 0.06) {
       dentro = true;
       gsap.killTweensOf(L);
       L.forEach((l, i) => {
@@ -26,7 +26,7 @@ export function linhas(el, { tipo = 'lines' } = {}) {
         gsap.to(l, { yPercent: 0, duration: dur, ease: 'se-out', delay: d });
       });
     },
-    sair(dur = 0.4) {
+    sair(dur = 0.25) {
       dentro = false;
       gsap.killTweensOf(L);
       if (REDUZIDO) { gsap.to(L, { opacity: 0, duration: 0.25 }); return; }
@@ -56,12 +56,12 @@ export function pecas(els, { y = 22 } = {}) {
       gsap.killTweensOf(E);
       E.forEach((e, i) => gsap.to(e, REDUZIDO
         ? { autoAlpha: 1, duration: 0.4, delay: atraso + i * passo }
-        : { autoAlpha: 1, y: 0, duration: 1, ease: 'se-out', delay: atraso + i * passo }));
+        : { autoAlpha: 1, y: 0, duration: 0.6, ease: 'se-out', delay: atraso + i * passo }));
     },
     sair() {
       dentro = false;
       gsap.killTweensOf(E);
-      gsap.to(E, { autoAlpha: 0, y: REDUZIDO ? 0 : -8, duration: 0.32, ease: 'se-in' });
+      gsap.to(E, { autoAlpha: 0, y: REDUZIDO ? 0 : -8, duration: 0.2, ease: 'se-in' });
     },
     ja(v) { dentro = v; gsap.killTweensOf(E); gsap.set(E, { autoAlpha: v ? 1 : 0, y: 0 }); },
   };

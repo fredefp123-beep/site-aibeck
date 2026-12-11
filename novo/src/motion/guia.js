@@ -4,7 +4,7 @@
 // Toque: a rolagem é a nativa do aparelho, sem freio e sem nada cancelado. (O Lenis chama este filtro também nos
 // eventos de toque; cancelar o touchend aqui mataria o clique de todo botão no celular.)
 
-const AVANCO = 0.17; // telas de folga entre o alvo e a página (com o lerp 0,1 do Lenis: ~0,9 tela/s no máximo)
+const AVANCO = 0.55; // telas de folga entre o alvo e a página (com o lerp 0,1 do Lenis: ~0,9 tela/s no máximo)
 
 export function criarGuia({ lenis }) {
   if (!lenis) return null;

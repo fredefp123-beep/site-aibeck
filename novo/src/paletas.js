@@ -3,11 +3,11 @@
 // moedas (a primeira da lista é a principal, que vai do R E A L ao lastro sem trocar de cor). A escolhida vem do <html data-paleta> (posto no <head> pelo ?paleta= da URL); sem nada, verde-água.
 export const PALETAS = {
   aibeck: {
-    nome: 'AIBeck azul e ciano', tema: '#cfe8fa', escuro: false,
-    estudio: { alto: '#ffffff', meio: '#d3e9fa', baixo: '#5f8fc0', faixa: '#0b2a55', luz: '#ffffff', borda: '#eef8ff', chao: '#e6f3fd' },
-    irid: 0.3,
-    cromo: '#f4fbff',
-    moedas: ['#1f7fe0', '#0a1d3a', '#d9e4ee', '#18b6e8', '#123a6e', '#7fd4f5', '#2a2f3a', '#3a8ff0', '#cfd8e2', '#0e2c57', '#5fc3ee', '#1b1f28'],
+    nome: 'AIBeck oficial', tema: '#02060d', escuro: true,
+    estudio: { alto: '#ffffff', meio: '#7fd8ff', baixo: '#0b3d7a', faixa: '#01050c', luz: '#ffffff', borda: '#b8ecff', chao: '#0a2448' },
+    irid: 0.35,
+    cromo: '#dff4ff',
+    moedas: ['#1aa8ff', '#05162e', '#cfe9f7', '#28d4ff', '#0c3a78', '#8fe0ff', '#0a0f18', '#3d8bff', '#b9d4e6', '#072552', '#55c9f5', '#111a28'],
   },
   agua: {
     nome: 'Verde-água', tema: '#c1e7e8', escuro: false,

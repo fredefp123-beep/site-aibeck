@@ -36,16 +36,16 @@ export function abertura({ lenis, pronto: tudoPronto = Promise.resolve() }) {
   let pronto;
   const abriu = new Promise((r) => { pronto = r; });
   const [es, ea, eo] = espalhadas();
-  const tl = gsap.timeline({ delay: 0.25, onComplete: fim });
-  tl.to([S, A, O], { yPercent: 0, duration: 0.85, ease: 'se-out', stagger: 0.08 })
-    .to(S, { x: es, duration: 1.0, ease: 'se-io' }, 0.95)
-    .to(A, { x: ea, duration: 1.0, ease: 'se-io' }, 0.95)
-    .to(O, { x: eo, duration: 1.0, ease: 'se-io' }, 0.95)
+  const tl = gsap.timeline({ delay: 0.1, onComplete: fim });
+  tl.to([S, A, O], { yPercent: 0, duration: 0.6, ease: 'se-out', stagger: 0.06 })
+    .to(S, { x: es, duration: 0.7, ease: 'se-io' }, 0.62)
+    .to(A, { x: ea, duration: 0.7, ease: 'se-io' }, 0.62)
+    .to(O, { x: eo, duration: 0.7, ease: 'se-io' }, 0.62)
     .add(() => { if (!carregou) tl.pause(); }, 1.74)
-    .to(el, { '--t': '46%', '--b': '46%', '--l': '46%', '--r': '46%', duration: 0.42, ease: 'se-out' }, 1.75)
-    .add(() => pronto(), 2.1)
-    .to(el, { '--t': '0%', '--b': '0%', '--l': '0%', '--r': '0%', duration: 1.05, ease: 'se-io' }, 2.15)
-    .to([S, A, O], { yPercent: 115, duration: 0.7, ease: 'se-in', stagger: 0.04 }, 2.35);
+    .to(el, { '--t': '46%', '--b': '46%', '--l': '46%', '--r': '46%', duration: 0.3, ease: 'se-out' }, 1.25)
+    .add(() => pronto(), 1.5)
+    .to(el, { '--t': '0%', '--b': '0%', '--l': '0%', '--r': '0%', duration: 0.8, ease: 'se-io' }, 1.55)
+    .to([S, A, O], { yPercent: 115, duration: 0.5, ease: 'se-in', stagger: 0.04 }, 1.7);
 
   function acelera() { if (tl.isActive()) tl.timeScale(3.2); }
   const gestos = ['wheel', 'touchstart', 'keydown', 'pointerdown'];

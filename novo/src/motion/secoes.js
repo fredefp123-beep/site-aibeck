@@ -23,7 +23,7 @@ export function hero() {
   const o = { v: 0 };
   return {
     entrar(atraso = 0) {
-      L.forEach((l, i) => gsap.to(l, REDUZIDO ? { autoAlpha: 1, duration: 0.4 } : { yPercent: 0, duration: 1.3, ease: 'se-out', delay: atraso + i * 0.1 }));
+      L.forEach((l, i) => gsap.to(l, REDUZIDO ? { autoAlpha: 1, duration: 0.4 } : { yPercent: 0, duration: 0.9, ease: 'se-out', delay: atraso + i * 0.1 }));
       lado.entrar(atraso + 0.45, 0.08);
       if (REDUZIDO) { num.textContent = '4'; gsap.set(barra, { scaleX: 1 }); return; }
       gsap.to(o, { v: 4, duration: 1.6, delay: atraso + 0.6, ease: 'se-out', onUpdate: () => { num.textContent = Math.round(o.v); } });
@@ -46,7 +46,7 @@ export function casa() {
   marco(frase, {
     // no celular, só quando a águia já pousou: na tela estreita ela passa por cima da frase no caminho
     linha: CELULAR ? 0.5 : 0.78,
-    entrar: () => { tl?.kill(); tl = gsap.timeline(); P.forEach((p, i) => tl.add(() => p.classList.add('acesa'), REDUZIDO ? 0 : i * 0.045)); },
+    entrar: () => { tl?.kill(); tl = gsap.timeline(); P.forEach((p, i) => tl.add(() => p.classList.add('acesa'), REDUZIDO ? 0 : i * 0.025)); },
     sair: () => { tl?.kill(); P.forEach((p) => p.classList.remove('acesa')); },
   });
 
@@ -55,7 +55,7 @@ export function casa() {
   gsap.set(ano, { yPercent: REDUZIDO ? 0 : 30, autoAlpha: 0 });
   marco(document.querySelector('.ano'), {
     linha: 0.95,
-    entrar: () => gsap.to(ano, { yPercent: 0, autoAlpha: 1, duration: 1.2, ease: 'se-out', stagger: 0.1 }),
+    entrar: () => gsap.to(ano, { yPercent: 0, autoAlpha: 1, duration: 0.8, ease: "se-out", stagger: 0.08 }),
     sair: () => gsap.to(ano, { yPercent: 30, autoAlpha: 0, duration: 0.45, ease: 'se-in' }),
   });
 }
@@ -65,7 +65,7 @@ export function servicos({ lenis }) {
   const secao = document.querySelector('.servicos');
   const coluna = document.querySelector('.servicos__coluna');
   const textura = document.querySelector('.servicos__textura');
-  const S = [...document.querySelectorAll('.servico')];
+  const S = [];
 
   // textura: a frase da casa repetida em coluna, com o pé embaralhando
   const base = document.querySelector('.casa__frase')?.textContent.trim() ?? '';
@@ -83,29 +83,23 @@ export function servicos({ lenis }) {
 
   // desktop: os serviços entram aos pares ([Custódia, Pix] e [Crédito, Prova de reservas]) com a coluna ainda na
   // tela; celular: um de cada vez, depois que a coluna passou. Por marco do progresso da cena, nos dois sentidos.
-  const grupos = CELULAR ? S.map((s) => pecas([s], { y: 26 })) : [pecas([S[0], S[1]], { y: 26 }), pecas([S[2], S[3]], { y: 26 })];
-  const limites = CELULAR ? [0.48, 0.61, 0.74, 0.87] : [0.4, 0.66];
-  const fimColuna = CELULAR ? 0.46 : 1;
+  const vitrine = pecas([document.querySelector('.vitrine')], { y: 30 });
+  const limite = CELULAR ? 0.42 : 0.34;
+  const fimColuna = CELULAR ? 0.4 : 0.5;
   const faixaNum = pecas([document.querySelector('.ticker')], { y: 12 });
-  let fase = -1, faixaDentro = false;
+  let dentro = false;
   function quadro() {
     const r = secao.getBoundingClientRect(), H = innerHeight;
     const p = clamp(-r.top / (r.height - H));
-    // a coluna sobe da base da tela até sair por cima, presa à rolagem (é desenho, não texto lido)
     const h = coluna.offsetHeight;
     const y = H * 1.02 - clamp(p / fimColuna) * (h + H * 1.15);
     coluna.style.transform = `translate3d(-50%, ${y.toFixed(1)}px, 0)`;
-    let nova = -1;
-    limites.forEach((l, i) => { if (p >= l) nova = i; });
-    if (nova !== fase) {
-      // o par novo só entra depois que o anterior saiu (a saída leva 0,32 s): os títulos nunca se sobrepõem
-      if (fase >= 0) grupos[fase].sair();
-      if (nova >= 0) grupos[nova].entrar(fase >= 0 ? 0.34 : 0.05, 0.12);
-      fase = nova;
+    const quer = p >= limite;
+    if (quer !== dentro) {
+      dentro = quer;
+      if (quer) { vitrine.entrar(0.05); faixaNum.entrar(0.25); document.dispatchEvent(new Event('vitrine:on')); }
+      else { vitrine.sair(); faixaNum.sair(); document.dispatchEvent(new Event('vitrine:off')); }
     }
-    // a faixa de números entra quando a coluna já saiu
-    const querFaixa = CELULAR ? nova >= 0 : nova === 1;
-    if (querFaixa !== faixaDentro) { faixaDentro = querFaixa; querFaixa ? faixaNum.entrar(0.3) : faixaNum.sair(); }
     const perto = r.top < H && r.bottom > 0;
     if (perto && !REDUZIDO && ++embaralha % 5 === 0) trocar();
   }
@@ -156,7 +150,7 @@ export function cofre() {
   marco(document.querySelector('.escudos'), {
     linha: 0.88,
     entrar: () => {
-      E.forEach((e, i) => gsap.to(e, { autoAlpha: 1, yPercent: 0, duration: 1.1, ease: 'se-out', delay: i * 0.09 }));
+      E.forEach((e, i) => gsap.to(e, { autoAlpha: 1, yPercent: 0, duration: 0.7, ease: "se-out", delay: i * 0.06 }));
     },
     sair: () => { gsap.to(E, { autoAlpha: 0, yPercent: 14, duration: 0.4, ease: 'se-in' }); },
   });

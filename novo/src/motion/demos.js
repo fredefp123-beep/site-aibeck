@@ -165,19 +165,122 @@ function guia() {
   $('[data-quiz-reset]').addEventListener('click', () => { resp.length = 0; ir(0); });
 }
 
-// ---------------------------------------------------------------- modelos de sites
-const MODELOS = { advocacia: 'advocacia', coral: 'teatro musical', clinicas: 'consultoria odontológica', paroquia: 'paróquia' };
-function modelos() {
-  const desk = $('[data-modelo-desk]');
+// ---------------------------------------------------------------- sites reais (iframes ao vivo)
+function sitesReais() {
+  const desk = $('[data-tela-desk]'), cel = $('[data-tela-cel]');
   if (!desk) return;
-  abas($$('[data-modelo]'), 'aria-selected', (b) => {
-    const k = b.dataset.modelo;
-    desk.src = `/portfolio/prints/${k}-desktop.webp`; desk.alt = `Modelo de site de ${MODELOS[k]} no computador`;
-    const cel = $('[data-modelo-cel]'); cel.src = `/portfolio/prints/${k}-mobile.webp`; cel.alt = `Modelo de site de ${MODELOS[k]} no celular`;
-    $('[data-modelo-link]').href = `/portfolio/${k}/`;
-    surgir($('.modelos__vitrine'));
-    track('model_view', { model: k });
+  let atual = '';
+  const montar = (url) => {
+    if (url === atual) return; atual = url;
+    const ifr = (cls) => `<iframe class="${cls}" src="${url}" title="Site entregue pela AIBeck" loading="lazy" referrerpolicy="no-referrer"></iframe>`;
+    desk.innerHTML = ifr('if-desk'); cel.innerHTML = ifr('if-cel');
+    $('[data-site-url]').textContent = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    $('[data-site-link]').href = url;
+  };
+  const botoes = $$('[data-site]');
+  abas(botoes, 'aria-selected', (b) => { montar(b.dataset.site); track('real_site_view', { site: b.textContent.trim() }); });
+  // carrega o primeiro só quando a seção chega perto (os sites são pesados)
+  const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { montar(botoes[0].dataset.site); io.disconnect(); } }, { rootMargin: '600px' });
+  io.observe(desk);
+  // escala: o iframe é desenhado em 1440 x 900 (computador) e 390 x 844 (celular) e reduzido para caber
+  const escalar = () => {
+    desk.style.setProperty('--k', desk.clientWidth / 1440);
+    cel.style.setProperty('--k', cel.clientWidth / 390);
+  };
+  new ResizeObserver(escalar).observe(desk); escalar();
+}
+
+// ---------------------------------------------------------------- vitrine dos 4 produtos (gira sozinha)
+function vitrine() {
+  const raiz = $('[data-vitrine]');
+  if (!raiz) return;
+  const slides = $$('.vt', raiz), janelas = $$('[data-vt-janela]', raiz), abasV = $$('[data-vt-ir]', raiz);
+  const TAG = ['CRM · BI', 'Agentes IA', 'Integrações · white label', 'Sites premium'];
+  const FA = [['R$ 482 mil', '↗ 18,6% no período'], ['2 min', 'tempo médio de resposta'], ['4 módulos', 'conectados num só fluxo'], ['Mobile-first', 'pensado para o celular']];
+  const FB = [['+28 oportunidades', 'Comercial / tempo real'], ['Lead qualificado', 'Próxima ação criada no CRM'], ['Fluxo ativo', 'WhatsApp → IA → CRM'], ['Site no ar', 'Projeto entregue pela AIBeck']];
+  const TEMPO = 5200;
+  let i = 0, pausado = false, visivel = false, t0 = performance.now();
+  const ir = (n) => {
+    i = (n + 4) % 4; t0 = performance.now();
+    slides.forEach((s, k) => { s.hidden = k !== i; });
+    janelas.forEach((j, k) => { j.hidden = k !== i; });
+    abasV.forEach((a, k) => { a.setAttribute('aria-selected', String(k === i)); a.style.setProperty('--prog', 0); });
+    $('[data-vt-n]', raiz).textContent = '0' + (i + 1); $('[data-vt-tag]', raiz).textContent = TAG[i];
+    $('[data-vt-fa]', raiz).textContent = FA[i][0]; $('[data-vt-fa2]', raiz).textContent = FA[i][1];
+    $('[data-vt-fb]', raiz).textContent = FB[i][0]; $('[data-vt-fb2]', raiz).textContent = FB[i][1];
+    if (!REDUZIDO) {
+      gsap.fromTo(slides[i], { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'se-out' });
+      gsap.fromTo(janelas[i], { autoAlpha: 0, rotateY: -14, z: -120 }, { autoAlpha: 1, rotateY: -9, z: 0, duration: 0.8, ease: 'se-out' });
+      gsap.fromTo('.flut', { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: 'se-out', stagger: 0.08, delay: 0.15 });
+    }
+  };
+  abasV.forEach((a) => a.addEventListener('click', () => ir(+a.dataset.vtIr)));
+  $('[data-produto-ir]')?.addEventListener('click', () => setTimeout(() => ir(3), 600));
+  const pausa = $('[data-vt-pausa]', raiz);
+  pausa.addEventListener('click', () => { pausado = !pausado; pausa.textContent = pausado ? '▶' : 'II'; pausa.setAttribute('aria-label', pausado ? 'Continuar' : 'Pausar'); t0 = performance.now(); });
+  raiz.addEventListener('mouseenter', () => { pausado = true; }); raiz.addEventListener('mouseleave', () => { pausado = pausa.textContent === '▶'; t0 = performance.now() - (parseFloat(abasV[i].style.getPropertyValue('--prog')) || 0) * TEMPO; });
+  document.addEventListener('vitrine:on', () => { visivel = true; t0 = performance.now(); });
+  document.addEventListener('vitrine:off', () => { visivel = false; });
+  gsap.ticker.add(() => {
+    if (!visivel || pausado || REDUZIDO) return;
+    const p = (performance.now() - t0) / TEMPO;
+    abasV[i].style.setProperty('--prog', Math.min(1, p).toFixed(3));
+    if (p >= 1) ir(i + 1);
   });
+  ir(0);
+}
+
+// ---------------------------------------------------------------- cases em carrossel
+function carrossel() {
+  const raiz = $('[data-carrossel]');
+  if (!raiz) return;
+  const figs = $$('[data-cs]', raiz), bts = $$('[data-cs-lista] button', raiz);
+  const TEMPO = 6500;
+  let i = 0, t0 = performance.now(), visivel = false, pausado = false;
+  const ir = (n) => {
+    const velho = figs[i];
+    i = (n + figs.length) % figs.length; t0 = performance.now();
+    figs.forEach((f, k) => { f.hidden = k !== i && f !== velho; f.classList.toggle('ativo', k === i); });
+    bts.forEach((b, k) => { b.setAttribute('aria-current', String(k === i)); b.style.setProperty('--prog', 0); });
+    const b = bts[i];
+    $('[data-cs-tipo]', raiz).textContent = b.dataset.tipo;
+    $('[data-cs-nome]', raiz).textContent = b.textContent.trim();
+    $('[data-cs-txt]', raiz).textContent = b.dataset.txt;
+    $('[data-cs-n]', raiz).textContent = String(i + 1).padStart(2, '0');
+    if (!REDUZIDO) {
+      if (velho !== figs[i]) gsap.to(velho, { autoAlpha: 0, scale: 0.96, duration: 0.5, ease: 'se-in', onComplete: () => { if (velho !== figs[i]) velho.hidden = true; } });
+      gsap.fromTo(figs[i], { autoAlpha: 0, scale: 1.04, clipPath: 'inset(0 0 0 100%)' }, { autoAlpha: 1, scale: 1, clipPath: 'inset(0 0 0 0%)', duration: 0.9, ease: 'se-io' });
+      gsap.fromTo($$('.carrossel__info > *', raiz), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'se-out', stagger: 0.05 });
+    } else if (velho !== figs[i]) velho.hidden = true;
+  };
+  bts.forEach((b, k) => b.addEventListener('click', () => ir(k)));
+  raiz.addEventListener('mouseenter', () => { pausado = true; });
+  raiz.addEventListener('mouseleave', () => { pausado = false; t0 = performance.now(); });
+  new IntersectionObserver((e) => { visivel = e[0].isIntersecting; t0 = performance.now(); }, { threshold: 0.3 }).observe(raiz);
+  gsap.ticker.add(() => {
+    if (!visivel || pausado || REDUZIDO) return;
+    const p = (performance.now() - t0) / TEMPO;
+    bts[i].style.setProperty('--prog', Math.min(1, p).toFixed(3));
+    if (p >= 1) ir(i + 1);
+  });
+  ir(1);;
+}
+
+// ---------------------------------------------------------------- barra de cima: menus
+function navTopo() {
+  const grupos = $$('.nav__grupo');
+  const fechar = () => grupos.forEach((g) => { g.classList.remove('aberto'); $('.nav__gatilho', g).setAttribute('aria-expanded', 'false'); });
+  grupos.forEach((g) => {
+    const b = $('.nav__gatilho', g);
+    b.addEventListener('click', (e) => { e.stopPropagation(); const ab = !g.classList.contains('aberto'); fechar(); if (ab) { g.classList.add('aberto'); b.setAttribute('aria-expanded', 'true'); } });
+    g.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover)').matches) { fechar(); g.classList.add('aberto'); b.setAttribute('aria-expanded', 'true'); } });
+    g.addEventListener('mouseleave', () => { if (matchMedia('(hover: hover)').matches) fechar(); });
+    $$('a', g).forEach((a) => a.addEventListener('click', fechar));
+  });
+  document.addEventListener('click', fechar);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(); });
+  const nav = $('.nav');
+  addEventListener('scroll', () => nav.classList.toggle('rolou', scrollY > 30), { passive: true });
 }
 
 // ---------------------------------------------------------------- laboratório
@@ -235,5 +338,5 @@ function formulario({ lenis }) {
 }
 
 export function demos({ lenis }) {
-  console_(); ia(); whiteLabel(); simulador(); guia(); modelos(); laboratorio(); formulario({ lenis });
+  console_(); ia(); whiteLabel(); simulador(); guia(); sitesReais(); vitrine(); carrossel(); navTopo(); laboratorio(); formulario({ lenis });
 }

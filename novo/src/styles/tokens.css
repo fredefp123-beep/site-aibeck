@@ -80,7 +80,11 @@ html[data-paleta="limao"] {
 }
 
 html[data-paleta="aibeck"] {
-  --hero-fundo: #cfe8fa; --hero-tinta: #06101f; --casa-meio: #e6f3fd;
-  --destaque: #5fd0ff; --destaque-tinta: #06101f; --destaque-hover: #3cc2f7; --destaque-chip: #d6f0fd;
-  --tinta: #06101f; --cinza: #5d6b7c; --cinza-claro: #8796a8;
+  --hero-fundo: #02060d; --hero-tinta: #f4f9ff; --casa-meio: #06111f;
+  --destaque: #3fd2ff; --destaque-tinta: #02060d; --destaque-hover: #7fe1ff; --destaque-chip: #dff5ff;
+  --tinta: #050b16; --cinza: #5a6779; --cinza-claro: #8796a8; --cinza-escuro: #8a9ab0;
+  --azul: #1f8bff; --gradiente: linear-gradient(100deg, #36e0ff 0%, #2a8cff 55%, #6a7bff 100%);
+  --serifa: 'Geist Variable', 'Geist', system-ui, sans-serif;
+  --italico: 'Instrument Serif', 'Times New Roman', serif;
+  --numeral: 'Instrument Serif', 'Times New Roman', serif;
 }
