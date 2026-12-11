@@ -378,27 +378,31 @@ function numeros() {
 function trilho() {
   const raiz = $('[data-trilho]');
   if (!raiz) return;
-  const faixa = $('[data-faixa]', raiz), cards = $$('.card', faixa), prog = $('[data-trilho-prog]', raiz);
-  let distancia = 0;
-  const medir = () => {
-    distancia = Math.max(0, faixa.scrollWidth - innerWidth + Math.max(40, innerWidth * 0.08));
-    raiz.style.height = `calc(100svh + ${distancia}px)`;
-  };
-  medir(); addEventListener('resize', medir);
-  new ResizeObserver(medir).observe(faixa);
+  const faixa = $('[data-faixa]', raiz);
+  // duplica os cartões para a faixa girar sem fim
+  [...faixa.children].forEach((c) => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); faixa.append(d); });
+  const cards = $$('.card', faixa);
+  let x = 0, ultimo = performance.now(), visivel = false, arrasto = null;
+  const VEL = REDUZIDO ? 0 : 38; // px por segundo: devagar
+  new IntersectionObserver((e) => { visivel = e[0].isIntersecting; ultimo = performance.now(); }, { rootMargin: '200px' }).observe(raiz);
+  // arrastar com o dedo ou o mouse também move a faixa
+  faixa.addEventListener('pointerdown', (e) => { arrasto = { x0: e.clientX, base: x }; faixa.setPointerCapture(e.pointerId); });
+  faixa.addEventListener('pointermove', (e) => { if (arrasto) x = arrasto.base - (e.clientX - arrasto.x0); });
+  const solta = () => { arrasto = null; };
+  faixa.addEventListener('pointerup', solta); faixa.addEventListener('pointercancel', solta);
   gsap.ticker.add(() => {
-    const r = raiz.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;
-    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
-    faixa.style.transform = `translate3d(${(-p * distancia).toFixed(1)}px,0,0)`;
-    prog.style.transform = `scaleX(${p.toFixed(3)})`;
+    const agora = performance.now(), dt = Math.min(0.05, (agora - ultimo) / 1000); ultimo = agora;
+    if (!visivel) return;
+    const meia = faixa.scrollWidth / 2;
+    if (!arrasto) x += VEL * dt;
+    if (x >= meia) x -= meia; if (x < 0) x += meia;
+    faixa.style.transform = `translate3d(${(-x).toFixed(1)}px,0,0)`;
     const meio = innerWidth / 2;
     for (const c of cards) {
       const b = c.getBoundingClientRect();
       const d = Math.max(-1.4, Math.min(1.4, (b.left + b.width / 2 - meio) / innerWidth));
-      const ativo = Math.abs(d) < 0.22;
-      c.style.transform = REDUZIDO ? '' : `perspective(1400px) rotateY(${(-d * 28).toFixed(2)}deg) scale(${(1 - Math.min(0.14, Math.abs(d) * 0.16)).toFixed(3)}) translateZ(${(-Math.abs(d) * 120).toFixed(1)}px)`;
-      c.classList.toggle('ativo', ativo);
+      c.classList.toggle('ativo', Math.abs(d) < 0.25);
+      c.style.transform = REDUZIDO ? '' : `perspective(1400px) rotateY(${(-d * 24).toFixed(2)}deg) scale(${(1 - Math.min(0.14, Math.abs(d) * 0.16)).toFixed(3)})`;
     }
   });
 }
@@ -438,6 +442,12 @@ function revelar() {
   $$('[data-revela]').forEach((el) => io.observe(el));
 }
 
+function osFrame() {
+  const f = $('.os-frame');
+  if (!f) return;
+  addEventListener('message', (e) => { if (e.source === f.contentWindow && e.data && e.data.aibeckOS) f.style.height = e.data.aibeckOS + 'px'; });
+}
+
 export function demos({ lenis }) {
-  console_(); ia(); whiteLabel(); simulador(); guia(); sitesReais(); vitrine(); carrossel(); navTopo(); numeros(); trilho(); finale(); fundador(); revelar(); laboratorio(); formulario({ lenis });
+  console_(); ia(); whiteLabel(); simulador(); guia(); sitesReais(); vitrine(); carrossel(); navTopo(); numeros(); trilho(); finale(); fundador(); revelar(); osFrame(); laboratorio(); formulario({ lenis });
 }
