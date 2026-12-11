@@ -23,8 +23,8 @@ export async function criarBrasao(palco, paleta) {
     const x = pos.getX(i) + L / 2, y = pos.getY(i) + L / 2, verso = pos.getZ(i) < 0;
     uv.setXY(i, verso ? 1 - x : x, y);
   }
-  const face = new THREE.MeshPhysicalMaterial({ map: tex, emissiveMap: tex, emissive: new THREE.Color('#ffffff'), emissiveIntensity: 0.85, metalness: 0.15, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 0.9 });
-  const borda = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#9fd8ff'), metalness: 1, roughness: 0.16, envMapIntensity: 1.4, iridescence: 0.25, iridescenceIOR: 1.4 });
+  const face = new THREE.MeshPhysicalMaterial({ map: tex, emissiveMap: tex, emissive: new THREE.Color('#ffffff'), emissiveIntensity: 0.32, metalness: 0.25, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 0.45 });
+  const borda = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#0d2a52'), metalness: 1, roughness: 0.2, envMapIntensity: 1.1, iridescence: 0.25, iridescenceIOR: 1.4 });
   const malha = new THREE.Mesh(geo, [face, borda]);
   const altura = L + BIS * 2;
   malha.frustumCulled = false;

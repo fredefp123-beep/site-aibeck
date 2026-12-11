@@ -413,6 +413,26 @@ function finale() {
   }, { rootMargin: '400px' }).observe(el);
 }
 
+// ---------------------------------------------------------------- fundador: retrato que inclina, linha do tempo que acende
+function fundador() {
+  const raiz = $('.fund');
+  if (!raiz) return;
+  const ret = $('[data-tilt]', raiz);
+  if (!REDUZIDO && matchMedia('(hover: hover)').matches) {
+    ret.addEventListener('pointermove', (e) => {
+      const r = ret.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      gsap.to(ret, { rotateY: x * 14, rotateX: -y * 12, duration: 0.6, ease: 'se-out' });
+      ret.style.setProperty('--mx', (x + 0.5) * 100 + '%'); ret.style.setProperty('--my', (y + 0.5) * 100 + '%');
+    });
+    ret.addEventListener('pointerleave', () => gsap.to(ret, { rotateY: 0, rotateX: 0, duration: 1, ease: 'elastic.out(1, 0.4)' }));
+  }
+  const itens = $$('[data-linha] li', raiz);
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('aceso'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -18% 0px' });
+  itens.forEach((li) => io.observe(li));
+  const io2 = new IntersectionObserver((es) => { if (es[0].isIntersecting) { raiz.classList.add('visto'); io2.disconnect(); } }, { threshold: 0.2 });
+  io2.observe(raiz);
+}
+
 export function demos({ lenis }) {
-  console_(); ia(); whiteLabel(); simulador(); guia(); sitesReais(); vitrine(); carrossel(); navTopo(); numeros(); trilho(); finale(); laboratorio(); formulario({ lenis });
+  console_(); ia(); whiteLabel(); simulador(); guia(); sitesReais(); vitrine(); carrossel(); navTopo(); numeros(); trilho(); finale(); fundador(); laboratorio(); formulario({ lenis });
 }

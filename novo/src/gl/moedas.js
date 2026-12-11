@@ -41,6 +41,7 @@ export async function criarMoedas(palco, paleta) {
   const cores = Array.from({ length: N }, () => new THREE.Color());
   const pintar = (tons) => { for (let i = 0; i < N; i++) { cores[i].set(tons[i % tons.length]); moedas.setColorAt(i, cores[i]); } };
   pintar(paleta.moedas);
+  const tonsBase = cores.map((c) => c.clone());
   moedas.instanceColor.setUsage(THREE.DynamicDrawUsage);
   moedas.visible = false;
   palco.cena.add(moedas);
@@ -149,6 +150,14 @@ export async function criarMoedas(palco, paleta) {
       moedas.setMatrixAt(i, m);
     }
     moedas.instanceMatrix.needsUpdate = true;
+    // depois que o anel abre, o logo das moedas passa a trocar de cor devagar, cada uma num tom do degradê
+    const hsl = { h: 0, s: 0, l: 0 };
+    for (let i = 0; i < N; i++) {
+      tonsBase[i].getHSL(hsl);
+      cores[i].setHSL((hsl.h + tempo * 0.05 + i * 0.083) % 1, Math.max(0.65, hsl.s), Math.min(0.58, Math.max(0.42, hsl.l)));
+      moedas.setColorAt(i, cores[i]);
+    }
+    moedas.instanceColor.needsUpdate = true;
     return true;
   });
 
