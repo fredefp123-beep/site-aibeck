@@ -1,0 +1,24 @@
+/* Fecho e rodapé: o convite, os contatos e o monograma da abertura de volta no pé, agora com a águia em cromo no
+   vão entre o S e o O. */
+.fecho { position: relative; background: var(--preto); color: var(--branco); overflow-x: clip; }
+.fecho__corpo {
+  max-width: 1280px; margin: 0 auto; padding: calc(150 * var(--su)) var(--margem) 0;
+  display: grid; grid-template-columns: 1.2fr 1fr; column-gap: calc(64 * var(--su)); row-gap: calc(80 * var(--su));
+}
+.fecho__titulo { font-family: var(--serifa); font-stretch: var(--largura-serifa); font-size: min(calc(80 * var(--su)), 10svh); line-height: 0.95; text-transform: uppercase; color: var(--destaque); }
+.fecho__lado { align-self: end; }
+.fecho__lado > p { font-size: var(--s-corpo); line-height: 1.55; color: rgba(255, 255, 255, 0.72); max-width: 44ch; }
+.fecho__botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.fecho__grade { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-top: 22px; border-top: 1px solid var(--fio-escuro); }
+.fecho__grade > div { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: max(14px, calc(15 * var(--su))); color: rgba(255, 255, 255, 0.82); }
+.fecho__grade .rotulo { color: var(--cinza-escuro); margin-bottom: 6px; }
+.fecho__legal { grid-column: 1 / -1; font-size: 12px; line-height: 1.6; color: rgba(255, 255, 255, 0.4); max-width: 90ch; }
+
+.fecho__mono {
+  position: relative; height: 34svh; margin-top: calc(60 * var(--su));
+  display: flex; justify-content: space-between; align-items: flex-end; padding: 0 var(--margem);
+  font-family: var(--serifa); font-stretch: var(--largura-serifa); font-size: 36svh; line-height: 0.74; color: var(--branco);
+  overflow: clip;
+}
+.fecho__s, .fecho__o { display: block; transform: translateY(14%); }
+.vaga--fecho { position: absolute; left: 50%; bottom: -3svh; width: 34svh; height: 34svh; transform: translateX(-50%); }

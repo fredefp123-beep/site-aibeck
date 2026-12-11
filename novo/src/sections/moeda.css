@@ -1,0 +1,56 @@
+/* A moeda: o preto clareia até o branco; uma moeda gira sozinha, "R E A L" aparece gigante e a pilha de moedas abre
+   num anel em volta das letras (as moedas e as letras são desenhadas no palco 3D para as moedas passarem na frente
+   e atrás). Depois as moedas caem e sobra uma, que vai para o meio do lastro. */
+.moeda {
+  position: relative; height: 360svh; background: var(--branco);
+}
+.moeda__palco { position: sticky; top: 0; height: 100svh; min-height: 600px; overflow: clip; }
+.moeda__letras {
+  position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-62%);
+  display: flex; justify-content: space-between; padding: 0 9.6vw;
+  font-family: var(--serifa); font-stretch: 100%; font-weight: 400; font-size: min(26svh, 15vw); line-height: 0.8; color: var(--tinta);
+}
+.moeda__letras span { display: block; }
+html.letras-gl .moeda__letras span { color: transparent; } /* o palco 3D desenha as letras (as moedas passam atrás) */
+.moeda__sub {
+  position: absolute; left: 0; right: 0; top: calc(50% + min(10.5svh, 6vw)); display: flex; justify-content: space-between; padding: 0 9.9vw;
+  font-size: max(11px, calc(12 * var(--su))); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(11, 11, 12, 0.55);
+}
+
+/* o lastro */
+.lastro { position: relative; background: var(--branco); }
+.lastro__palco { position: relative; height: 100svh; min-height: 680px; max-width: 1440px; margin: 0 auto; }
+.lastro__arco {
+  position: absolute; left: 50%; top: 13svh; width: min(64vw, 900px); height: 52svh; transform: translateX(-45%);
+  border-radius: 999px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--destaque) 28%, transparent) 30%, color-mix(in srgb, var(--destaque) 12%, transparent) 70%, transparent);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.035);
+}
+.lastro__esq { position: absolute; left: max(var(--margem), 8vw); top: 20svh; width: min(360px, 26vw); }
+.lastro__total { font-family: var(--serifa); font-stretch: var(--largura-serifa); font-size: max(36px, calc(48 * var(--su))); line-height: 1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; margin-bottom: 12px; }
+.ficha { margin-top: 26px; }
+.ficha div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--fio-claro); }
+.ficha dt { color: rgba(11, 11, 12, 0.48); }
+.ficha dd { padding: 5px 10px; background: var(--destaque-chip); font-size: max(12px, calc(13 * var(--su))); white-space: nowrap; }
+
+.vaga--lastro { position: absolute; left: 50%; top: 14svh; width: 36svh; height: 36svh; transform: translateX(-50%); }
+
+.lastro__dir { position: absolute; right: max(var(--margem), 6vw); top: 20svh; width: min(330px, 24vw); }
+.dia { margin-top: 18px; }
+.dia .rotulo { color: rgba(11, 11, 12, 0.45); }
+.dia__num { margin: 4px 0 8px; font-size: max(15px, calc(16 * var(--su))); font-weight: 500; font-variant-numeric: tabular-nums; }
+.tracos {
+  height: 5px; width: calc(var(--p) * 100%);
+  background: repeating-linear-gradient(90deg, var(--tinta) 0 26px, transparent 26px 31px);
+  transform-origin: left; transform: scaleX(var(--s, 1));
+}
+.dia--saldo { margin-top: 26px; }
+.dia__saldo { font-family: var(--serifa); font-stretch: var(--largura-serifa); font-size: max(28px, calc(34 * var(--su))); line-height: 1.1; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.dia__nota { margin-top: 10px; font-size: 12.5px; line-height: 1.5; color: rgba(11, 11, 12, 0.55); max-width: 30ch; }
+
+.lastro__titulo {
+  position: absolute; left: var(--margem); bottom: 4svh;
+  font-family: var(--serifa); font-stretch: var(--largura-serifa); font-size: min(calc(72 * var(--su)), 8svh); line-height: 0.95; text-transform: uppercase;
+}
+.lastro__titulo span { display: block; }
+.lastro__pe { position: absolute; right: var(--margem); bottom: 4svh; width: min(330px, 26vw); display: flex; flex-direction: column; align-items: flex-end; gap: 16px; text-align: right; }
+.lastro__pe p { font-size: max(13px, calc(13.5 * var(--su))); line-height: 1.5; color: rgba(11, 11, 12, 0.6); }
