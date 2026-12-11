@@ -1,0 +1,60 @@
+/* Hero, em proporção da tela: título de 3 linhas no alto, centrado, com a
+   altura de maiúscula em ~11% da tela; rótulos na altura de 55%; texto e botão à direita, alinhados pela borda
+   direita da última linha; custódia no canto de baixo; a águia de cromo na frente, do meio para baixo. */
+.hero {
+  --tit: min(16.4svh, 9.6vw);            /* corpo do título */
+  position: relative; height: 100svh; min-height: 560px; overflow: clip;
+  background: var(--hero-fundo); /* chapado: a casa continua na mesma cor, sem emenda na borda */
+  color: var(--hero-tinta);
+}
+.hero__titulo {
+  position: absolute; left: 0; right: 0; top: 2.6svh;
+  display: flex; flex-direction: column; align-items: center;
+  font-family: var(--serifa); font-stretch: var(--largura-serifa); font-weight: 400; font-size: var(--tit); line-height: 0.92; letter-spacing: -0.012em;
+  text-transform: uppercase; color: var(--hero-tinta); text-align: center;
+}
+.hero__linha { display: block; white-space: nowrap; overflow: clip; padding: 0.06em 0.04em 0.02em; margin: -0.06em -0.04em -0.02em; }
+.hero__linha-in { display: block; }
+
+.hero__rotulo {
+  position: absolute; top: 55.4%; font-size: var(--s-rotulo); font-weight: 500; letter-spacing: 0.22em;
+  text-transform: uppercase; color: color-mix(in srgb, var(--hero-tinta) 32%, transparent); white-space: nowrap;
+}
+.hero__rotulo--esq { left: 14.8%; }
+.hero__rotulo--dir { right: 14.3%; }
+
+.hero__lado {
+  position: absolute; right: var(--margem); bottom: max(16px, 2.8svh); width: max(260px, 18.6vw);
+  display: flex; flex-direction: column; align-items: flex-end; gap: 2.4svh; text-align: right;
+}
+.hero__texto { font-size: max(13px, min(1.05vw, 1.9svh)); line-height: 1.45; color: color-mix(in srgb, var(--hero-tinta) 78%, transparent); text-wrap: pretty; }
+.hero .botao { height: max(40px, 4.5svh); font-size: max(13px, min(1vw, 1.7svh)); padding: 0 1.6vw; --chanfro: 8px; }
+
+/* sob custódia: canto de baixo à esquerda */
+.custodia { position: absolute; left: var(--margem); bottom: max(16px, 2.8svh); width: max(214px, 14vw); }
+.custodia .rotulo { color: color-mix(in srgb, var(--hero-tinta) 42%, transparent); }
+.custodia__valor { font-family: var(--serifa); font-stretch: var(--largura-serifa); font-size: max(24px, 3svh); line-height: 1.1; margin: 0.25em 0 0.45em; font-variant-numeric: tabular-nums; }
+
+.custodia__barra { display: flex; gap: 3px; height: 4px; }
+.custodia__barra i { flex: var(--p) 1 0; background: var(--hero-tinta); transform-origin: left; }
+.custodia__barra i:nth-child(2) { background: color-mix(in srgb, var(--hero-tinta) 55%, transparent); }
+.custodia__barra i:nth-child(3) { background: color-mix(in srgb, var(--hero-tinta) 30%, transparent); }
+.custodia__barra i:nth-child(4) { background: color-mix(in srgb, var(--hero-tinta) 14%, transparent); }
+.custodia__legenda { display: flex; justify-content: space-between; margin-top: 7px; font-size: var(--s-rotulo); letter-spacing: 0.04em; text-transform: uppercase; color: color-mix(in srgb, var(--hero-tinta) 50%, transparent); }
+
+/* onde a águia fica no hero: centrada, do meio para baixo (o topo encosta na metade de baixo da 3ª linha) */
+.vaga--hero { position: absolute; left: 50%; top: 37%; width: 60svh; height: 60svh; transform: translateX(-50%); }
+
+/* topo: logo e "Entrar" */
+.topo { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; justify-content: space-between; align-items: flex-start; padding: 1.7svh var(--margem) 0 1.15vw; pointer-events: none; }
+.topo > * { pointer-events: auto; }
+.topo__logo { position: relative; display: block; width: max(34px, 2.9vw); aspect-ratio: 2440 / 2362; color: var(--tinta); transition: color var(--medio) var(--curva), transform 0.6s var(--curva); }
+.topo__entrar { margin-top: 0.6svh; font-size: max(12px, calc(12 * var(--su))); font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tinta); transition: color var(--medio) var(--curva); }
+.topo__entrar span { display: inline-block; transition: transform 0.5s var(--curva); }
+@media (hover: hover) and (pointer: fine) {
+  :where(html:not(.is-scrolling)) .topo__logo:hover { transform: rotate(-8deg) scale(1.08); }
+  :where(html:not(.is-scrolling)) .topo__entrar:hover span { transform: translate(2px, -2px); }
+}
+.topo__logo:active { transform: scale(0.94); }
+html.topo-escuro .topo__logo, html.topo-escuro .topo__entrar { color: var(--branco); }
+html.toque .topo__logo::after { content: ""; position: absolute; inset: -8px; }

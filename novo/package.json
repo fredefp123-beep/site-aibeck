@@ -1,0 +1,31 @@
+{
+  "name": "site-aibeck",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5350 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 5350 --strictPort",
+    "brasao": "node fonte/brasao.mjs",
+    "publicar": "vite build && node fonte/publicar.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/noto-serif-display": "^5.3.0",
+    "@fontsource/gloock": "5.3.0",
+    "@fontsource/instrument-serif": "5.3.0",
+    "gsap": "3.15.0",
+    "lenis": "1.3.26",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "delaunator": "5.1.0",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "0.35.5",
+    "vite": "8.3.3"
+  }
+}

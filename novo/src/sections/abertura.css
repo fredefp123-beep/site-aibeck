@@ -1,0 +1,26 @@
+/* Abertura: tela preta feita de quatro barras em volta de uma janela (o hero já montado aparece por ela). O
+   monograma S · águia · O sobe no pé, se espalha pela borda de baixo e desce quando a janela toma a tela. */
+.abertura { display: none; }
+html.com-abertura .abertura {
+  --t: 50%; --b: 50%; --l: 50%; --r: 50%;
+  display: block; position: fixed; inset: 0; z-index: 90; pointer-events: none;
+  background: transparent; /* o preto inteiro do <head> vira as quatro barras em volta da janela */
+}
+.abertura__barra { position: absolute; background: var(--preto); }
+.abertura__barra--cima { left: 0; right: 0; top: 0; height: calc(var(--t) + 1px); }
+.abertura__barra--baixo { left: 0; right: 0; bottom: 0; height: calc(var(--b) + 1px); }
+.abertura__barra--esq { left: 0; top: var(--t); bottom: var(--b); width: calc(var(--l) + 1px); }
+.abertura__barra--dir { right: 0; top: var(--t); bottom: var(--b); width: calc(var(--r) + 1px); }
+
+.mono {
+  /* a caixa é a máscara da subida: as letras cabem inteiras nela (entrelinha 1), com a linha de base a ~0,11 em do pé,
+     e ela fica um pouco acima da borda da tela */
+  --corpo: 26svh;
+  position: absolute; left: 0; right: 0; bottom: 2.6svh; height: calc(var(--corpo) * 1.02);
+  font-family: var(--serifa); font-stretch: var(--largura-serifa); font-size: var(--corpo); line-height: 1; color: var(--branco);
+  overflow: clip;
+}
+.mono__peca { position: absolute; bottom: 0; display: block; opacity: 0; will-change: transform; }
+.mono__s, .mono__o { line-height: 1; }
+.mono__aguia { width: calc(var(--corpo) * 0.73); height: calc(var(--corpo) * 0.707); bottom: calc(var(--corpo) * 0.105); }
+.mono__aguia .aguia { color: var(--branco); }

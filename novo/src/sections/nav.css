@@ -1,0 +1,83 @@
+/* Navegação no pé: dois blocos (a marca | a seção em que você está + ☰). Pretos no claro, brancos no escuro.
+   O menu sobe em ladrilhos quadrados empilhados a partir da barra, com a página desfocada atrás. */
+.barra {
+  --bloco-l: max(150px, 12.2vw); --bloco-a: max(44px, 5.6svh);
+  position: fixed; left: 50%; bottom: max(14px, 2.6svh); z-index: 50; transform: translateX(-50%);
+  display: flex; gap: max(6px, 0.7vw);
+}
+.barra__bloco {
+  --cor-txt: var(--branco);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: var(--bloco-l); height: var(--bloco-a); padding: 0 max(12px, 0.9vw);
+  background: var(--preto); color: var(--branco);
+  font-size: max(13px, calc(13.5 * var(--su))); font-weight: 500; letter-spacing: 0.005em;
+  transition: background-color var(--medio) var(--curva), color var(--medio) var(--curva), transform 0.16s var(--curva);
+}
+html.tema-escuro .barra__bloco { background: var(--branco); color: var(--tinta); --cor-txt: var(--tinta); }
+/* o rótulo de verdade fica transparente; as duas cópias desenhadas rolam no hover (como no botão) */
+.rolo { position: relative; display: block; overflow: hidden; line-height: 1.3; color: transparent; white-space: nowrap; }
+.rolo::before, .rolo::after {
+  content: attr(data-txt); content: attr(data-txt) / "";
+  position: absolute; left: 0; right: 0; color: var(--cor-txt); transition: transform 0.5s var(--curva);
+}
+.rolo::before { top: 0; }
+.rolo::after { top: 100%; }
+.barra__secao { display: block; overflow: hidden; height: 1.3em; line-height: 1.3; }
+.barra__secao .rolo { display: block; }
+.barra__icone { position: relative; width: 16px; height: 10px; }
+.barra__icone i { position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; transition: transform 0.5s var(--curva), top 0.5s var(--curva); }
+.barra__icone i:first-child { top: 2px; }
+.barra__icone i:last-child { top: 7px; }
+.barra__menu[aria-expanded="true"] .barra__icone i:first-child { top: 4.5px; transform: rotate(45deg); }
+.barra__menu[aria-expanded="true"] .barra__icone i:last-child { top: 4.5px; transform: rotate(-45deg); }
+.barra__bloco:active { transform: scale(0.97); }
+.barra__bloco:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--destaque); }
+.barra__bloco:focus-visible .rolo::before, .barra__bloco:focus-visible .rolo::after { transform: translateY(-100%); }
+html.tema-escuro .barra__bloco:focus-visible { box-shadow: inset 0 0 0 2px var(--tinta); }
+@media (hover: hover) and (pointer: fine) {
+  .barra__bloco:hover { background: #262a2a; }
+  html.tema-escuro .barra__bloco:hover { background: var(--destaque); }
+  .barra__bloco:hover .rolo::before, .barra__bloco:hover .rolo::after { transform: translateY(-100%); }
+  .barra__menu:hover .barra__icone i:first-child { transform: translateX(-3px); }
+  .barra__menu:hover .barra__icone i:last-child { transform: translateX(3px); }
+  .barra__menu[aria-expanded="true"]:hover .barra__icone i:first-child { transform: rotate(45deg) scale(1.15); }
+  .barra__menu[aria-expanded="true"]:hover .barra__icone i:last-child { transform: rotate(-45deg) scale(1.15); }
+}
+
+/* menu de ladrilhos */
+.menu { position: fixed; inset: 0; z-index: 45; }
+.menu__veu {
+  position: absolute; inset: 0; background: color-mix(in srgb, var(--hero-fundo) 8%, transparent);
+  -webkit-backdrop-filter: blur(0px); backdrop-filter: blur(0px);
+  transition: backdrop-filter 0.6s var(--curva), -webkit-backdrop-filter 0.6s var(--curva), background-color 0.6s var(--curva);
+}
+.menu.is-aberto .menu__veu { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); background: color-mix(in srgb, var(--hero-fundo) 18%, transparent); }
+html.tema-escuro .menu.is-aberto .menu__veu { background: rgba(0, 0, 0, 0.35); }
+.menu__ladrilhos {
+  --lado: calc((var(--bloco-l, max(150px, 12.2vw)) * 2 + max(6px, 0.7vw) - 2 * max(6px, 0.7vw)) / 3);
+  position: absolute; left: 50%; bottom: calc(max(14px, 2.6svh) + max(44px, 5.6svh) + max(6px, 0.7vw));
+  width: calc(var(--lado) * 3 + 2 * max(6px, 0.7vw)); transform: translateX(-50%);
+  display: grid; grid-template-columns: repeat(3, var(--lado)); grid-auto-rows: var(--lado); gap: max(6px, 0.7vw);
+}
+.ladrilho { grid-column: var(--c); grid-row: var(--l); }
+.ladrilho a {
+  display: flex; align-items: flex-start; justify-content: flex-start; width: 100%; height: 100%; padding: 12px;
+  background: var(--preto); color: var(--branco); font-size: max(13px, calc(13.5 * var(--su))); font-weight: 500; line-height: 1.2;
+  opacity: 0; transform: translateY(26px) scale(0.92);
+  transition: opacity 0.42s var(--curva), transform 0.62s var(--curva), background-color var(--medio) var(--curva), color var(--medio) var(--curva);
+  transition-delay: calc((3 - var(--l)) * 60ms + var(--c) * 25ms);
+}
+html.tema-escuro .ladrilho a { background: var(--branco); color: var(--tinta); }
+.menu.is-aberto .ladrilho a { opacity: 1; transform: none; }
+.ladrilho--icone a { align-items: center; justify-content: center; }
+.ladrilho svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.5s var(--curva); }
+.ladrilho svg .ponto { fill: currentColor; stroke: none; }
+.ladrilho span { transition: transform 0.5s var(--curva); }
+.ladrilho a:active { transform: scale(0.95); }
+.ladrilho a:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .menu.is-aberto .ladrilho a:hover { background: var(--branco); color: var(--tinta); transition-delay: 0s; }
+  html.tema-escuro .menu.is-aberto .ladrilho a:hover { background: var(--destaque); }
+  .ladrilho a:hover span { transform: translateY(3px); }
+  .ladrilho a:hover svg { transform: scale(1.12) rotate(-6deg); }
+}

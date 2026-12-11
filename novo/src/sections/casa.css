@@ -1,0 +1,45 @@
+/* A casa: na mesma cor do hero, enquanto a águia fica parada no ar; entram as quatro colunas, a frase e o ano
+   gigante, e a águia pousa no vão entre o "20" e o "05". Depois a cor escurece até o preto dos serviços. */
+.casa {
+  position: relative;
+  padding-top: 34svh;
+  background: var(--hero-fundo); color: var(--hero-tinta);
+}
+/* o palco fica preso meia tela com a águia pousada no ano (o espaço tem de estar dentro do conteúdo da seção) */
+.casa::after { content: ""; display: block; height: 55svh; }
+.casa__palco { position: sticky; top: 0; height: 100svh; min-height: 620px; }
+
+.casa__colunas {
+  position: absolute; left: var(--margem); right: var(--margem); top: 6svh;
+  display: grid; grid-template-columns: 1.45fr 1fr 1fr 1fr; gap: calc(28 * var(--su));
+}
+.coluna { padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--hero-tinta) 12%, transparent); }
+.casa .rotulo { color: color-mix(in srgb, var(--hero-tinta) 48%, transparent); }
+.coluna .rotulo { margin-bottom: 14px; }
+.coluna p, .coluna li { font-size: max(13px, calc(14 * var(--su))); line-height: 1.55; color: color-mix(in srgb, var(--hero-tinta) 82%, transparent); }
+.coluna p { max-width: 34ch; }
+
+.casa__frase {
+  position: absolute; left: 50%; top: 29svh; width: min(780px, 58vw); transform: translateX(-50%);
+  font-size: max(20px, calc(30 * var(--su))); line-height: 1.28; letter-spacing: -0.014em; text-align: center; text-wrap: balance;
+  color: var(--hero-tinta);
+}
+.casa__frase .palavra { color: color-mix(in srgb, var(--hero-tinta) 18%, transparent); transition: color 0.5s var(--curva); }
+.casa__frase .palavra.acesa { color: var(--hero-tinta); }
+
+/* o ano: cena (escala que acompanha a tela). "20" à esquerda, "05" à direita, a águia no vão */
+.ano {
+  --vao: 40svh;
+  position: absolute; left: 0; right: 0; bottom: 2.2svh; height: 44svh;
+  display: grid; grid-template-columns: 1fr var(--vao) 1fr; align-items: end;
+  font-family: var(--numeral); font-size: 47svh; line-height: 0.7; color: var(--hero-tinta);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.ano__a, .ano__b { display: block; letter-spacing: -0.02em; }
+.ano__a { grid-column: 1; justify-self: end; }
+.ano__b { grid-column: 3; justify-self: start; }
+.vaga--ano { position: absolute; left: 50%; bottom: 0; width: 42svh; height: 42svh; transform: translateX(-50%); }
+
+/* passagens: degradês longos entre o claro e o escuro (a navegação troca de tom na metade) */
+.passagem { height: 70svh; background: linear-gradient(to bottom, var(--a) 0, var(--a) 8%, var(--b) 92%, var(--b) 100%); }
+.passagem--longa { height: 90svh; }

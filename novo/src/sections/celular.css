@@ -1,0 +1,107 @@
+/* Celular (tela estreita ou em pé): cada seção com composição própria, não o desktop encolhido. */
+@media (max-width: 1023px), (max-aspect-ratio: 4/5) {
+  :root { --margem: 18px; }
+
+  /* topo */
+  .topo { padding: 14px var(--margem) 0; }
+  .topo__logo { width: 34px; }
+
+  /* barra no pé */
+  .barra { --bloco-l: calc((100vw - 2 * var(--margem) - 8px) / 2); --bloco-a: 50px; gap: 8px; bottom: max(14px, env(safe-area-inset-bottom)); }
+  .menu__ladrilhos { --lado: calc((100vw - 2 * var(--margem) - 16px) / 3); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 58px); width: calc(100vw - 2 * var(--margem)); gap: 8px; }
+
+  /* abertura: o monograma pela largura (no desktop é pela altura), para o S · águia · O começar junto na metade da
+     direita e ter espaço para deslizar até as bordas */
+  .mono { --corpo: min(19svh, 26vw); bottom: 2.4svh; }
+
+  /* hero: título no alto, a águia no meio cortando a última linha, texto e botão no pé. Em coluna: a águia fica com a
+     altura que sobra entre o título e o texto, então nada se cruza em tela baixa (no Safari do iPhone, 100svh é a tela
+     com as barras abertas, ~660 px) e o texto pode crescer sem bater na águia */
+  .hero {
+    --tit: min(12.6vw, 7.4svh);
+    min-height: 520px; display: flex; flex-direction: column;
+    padding: calc(62px + 1svh) var(--margem) calc(max(14px, env(safe-area-inset-bottom)) + 70px);
+  }
+  .hero__titulo { position: relative; top: auto; flex: none; line-height: 0.94; }
+  .hero__rotulo, .custodia { display: none; }
+  .hero .vaga--hero {
+    position: relative; left: auto; top: auto; transform: none; order: 1;
+    flex: 1 1 0; min-height: 0; max-height: 92vw; width: auto; height: auto;
+    margin: calc(-0.56 * var(--tit)) calc(-1 * var(--margem)) 12px; /* o topo entra na última linha do título */
+  }
+  .hero__lado {
+    position: relative; left: auto; right: auto; top: auto; bottom: auto; width: auto; order: 2; flex: none; margin-top: auto;
+    align-items: flex-start; text-align: left; gap: 16px;
+  }
+  .hero__texto { font-size: 15px; max-width: 34ch; }
+  .hero .botao { height: 48px; font-size: 15px; padding: 0 22px; }
+
+  /* a casa: a cena presa é a frase e o "20 · 05" com a águia pousando, numa tela (100svh); as colunas vêm logo
+     depois dela, rolando, para a frase e o ano nunca se cruzarem em tela baixa */
+  .casa { padding-top: 34svh; }
+  .casa__palco {
+    display: grid; grid-template-columns: 100%; grid-template-rows: max(100svh, 500px) auto;
+    height: auto; min-height: 0; padding: 0 var(--margem);
+    --pe: calc(max(14px, env(safe-area-inset-bottom)) + 66px); /* a barra do pé e uma folga */
+  }
+  .casa__frase {
+    grid-area: 1 / 1; align-self: center; position: static; width: auto; transform: none;
+    margin: 64px 0 calc(26svh + var(--pe)); font-size: 19px; text-align: center;
+  }
+  .ano {
+    --vao: min(24vw, 18svh);
+    grid-area: 1 / 1; align-self: end; position: relative; left: auto; right: auto; bottom: auto;
+    height: 26svh; margin: 0 calc(-1 * var(--margem)) var(--pe); font-size: min(29vw, 22svh);
+  }
+  .vaga--ano { width: min(28vw, 20svh); height: min(28vw, 20svh); transform: translateX(-50%); bottom: 1svh; }
+  .casa__colunas { grid-area: 2 / 1; position: static; padding: 24svh 0 6svh; grid-template-columns: 1fr 1fr 1fr; gap: 18px 12px; }
+  .coluna:first-child { grid-column: 1 / -1; }
+  .coluna p { font-size: 15px; line-height: 1.5; max-width: none; }
+  .coluna li { font-size: 13px; line-height: 1.5; }
+  .coluna .rotulo { margin-bottom: 10px; }
+
+  /* serviços: a coluna passa primeiro; os cartões entram um de cada vez depois dela */
+  .servicos { height: 420svh; }
+  .silabas { font-size: min(27vw, 16svh); }
+  .servicos__coluna { width: 82vw; }
+  .servicos__textura { font-size: 11px; }
+  .servico, .servico[data-lado] { left: var(--margem); right: var(--margem); width: auto; top: 24svh !important; }
+  .servico__titulo { font-size: 40px; }
+  .servico p { font-size: 15px; }
+  .ticker { top: auto; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 74px); }
+  .ticker__item { width: 150px; }
+  .no { width: 8px; height: 8px; }
+
+  /* moeda */
+  .moeda { height: 320svh; }
+  .moeda__letras { padding: 0 5vw; font-size: min(26vw, 20svh); }
+  .moeda__sub { padding: 0 5.5vw; top: calc(50% + 8.5vw); }
+
+  /* lastro: a moeda em cima e o painel empilhado */
+  .lastro__palco { height: auto; min-height: 0; display: flex; flex-direction: column; padding: 70px var(--margem) 110px; gap: 28px; }
+  .lastro__arco { display: none; }
+  .vaga--lastro { position: relative; left: auto; top: auto; transform: none; width: 64vw; height: 64vw; align-self: center; order: -2; }
+  .lastro__esq, .lastro__dir, .lastro__pe, .lastro__titulo { position: static; width: auto; }
+  .lastro__titulo { order: -1; font-size: 40px; }
+  .lastro__total { font-size: 36px; }
+  .lastro__pe { align-items: flex-start; text-align: left; }
+  .lastro__pe p { font-size: 14px; }
+  .dia__nota { font-size: 13px; }
+
+  /* cofre */
+  .cofre { padding: 96px var(--margem) 110px; }
+  .cofre__topo { grid-template-columns: 1fr; }
+  .cofre__lado { display: none; }
+  .cofre__sub { flex-direction: column; align-items: center; text-align: center; }
+  .escudos { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 36px; }
+  .escudo__valor { font-size: 18px; }
+  .escudo__nome { font-size: 12px; }
+
+  /* fecho */
+  .fecho__corpo { grid-template-columns: 1fr; padding-top: 96px; row-gap: 36px; }
+  .fecho__titulo { font-size: 44px; }
+  .fecho__grade { grid-template-columns: 1fr 1fr; row-gap: 22px; }
+  .fecho__botoes .botao { flex: 1 1 100%; }
+  .fecho__mono { height: 24svh; font-size: 25svh; margin-top: 30px; }
+  .vaga--fecho { width: 25svh; height: 25svh; bottom: 1svh; }
+}

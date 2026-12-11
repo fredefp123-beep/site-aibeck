@@ -1,0 +1,38 @@
+/* Botão da casa: preto com os quatro cantos chanfrados (cara de placa de metal). No hover o rótulo sai por cima e a
+   cópia dele sobe de baixo, o fundo clareia um tom e os chanfros crescem; no clique aperta 0,97. Hover só com mouse
+   e fora da rolagem (rolando.js). */
+.botao {
+  --fundo: var(--preto); --cor-txt: var(--branco); --chanfro: 9px; --fundo-hover: #262a2a;
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  height: var(--botao-alt); padding: 0 26px;
+  font-family: var(--sans); font-size: max(14px, calc(15 * var(--su))); font-weight: 500; letter-spacing: 0.005em; white-space: nowrap;
+  background: var(--fundo);
+  clip-path: polygon(var(--chanfro) 0, calc(100% - var(--chanfro)) 0, 100% var(--chanfro), 100% calc(100% - var(--chanfro)), calc(100% - var(--chanfro)) 100%, var(--chanfro) 100%, 0 calc(100% - var(--chanfro)), 0 var(--chanfro));
+  transition: transform 0.16s var(--curva), background-color var(--medio) var(--curva), --chanfro var(--medio) var(--curva);
+}
+@property --chanfro { syntax: '<length>'; inherits: true; initial-value: 9px; }
+/* o texto de verdade fica transparente (é ele que o leitor de tela lê); as duas cópias desenhadas rolam */
+.botao__txt { position: relative; display: block; overflow: hidden; line-height: 1.3; color: transparent; }
+.botao__txt::before, .botao__txt::after {
+  content: attr(data-txt); content: attr(data-txt) / "";
+  position: absolute; left: 0; right: 0; color: var(--cor-txt); text-align: center;
+  transition: transform 0.5s var(--curva);
+}
+.botao__txt::before { top: 0; }
+.botao__txt::after { top: 100%; }
+
+.botao--claro { --fundo: var(--branco); --cor-txt: var(--tinta); --fundo-hover: var(--destaque); }
+.botao--linha { --fundo: rgba(255, 255, 255, 0.1); --cor-txt: var(--branco); --fundo-hover: rgba(255, 255, 255, 0.2); }
+.botao--mini { height: 40px; padding: 0 18px; --chanfro: 7px; font-size: max(13px, calc(14 * var(--su))); }
+
+.botao:active { transform: scale(0.97); }
+.botao:focus-visible { outline: none; background: var(--fundo-hover); box-shadow: inset 0 0 0 2px var(--destaque); }
+.botao--claro:focus-visible { box-shadow: inset 0 0 0 2px var(--tinta); }
+.botao:focus-visible .botao__txt::before, .botao:focus-visible .botao__txt::after { transform: translateY(-100%); }
+
+@media (hover: hover) and (pointer: fine) {
+  :where(html:not(.is-scrolling)) .botao:hover { background: var(--fundo-hover); --chanfro: 14px; }
+  :where(html:not(.is-scrolling)) .botao--mini:hover { --chanfro: 11px; }
+  :where(html:not(.is-scrolling)) .botao:hover .botao__txt::before,
+  :where(html:not(.is-scrolling)) .botao:hover .botao__txt::after { transform: translateY(-100%); }
+}

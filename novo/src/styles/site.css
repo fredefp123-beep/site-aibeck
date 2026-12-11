@@ -1,0 +1,18 @@
+/* Folha única do site, ligada no <head> do index.html: ela segura a primeira pintura até chegar. Importada pelo JS,
+   no dev do Vite ela só entrava depois dos módulos, e a página aparecia crua por um instante no recarregamento. */
+@import '@fontsource-variable/noto-serif-display/wdth.css';
+@import '@fontsource/gloock/400.css';
+@import '@fontsource-variable/geist';
+@import './tokens.css';
+@import './base.css';
+@import '../sections/botao.css';
+@import '../sections/nav.css';
+@import '../sections/abertura.css';
+@import '../sections/hero.css';
+@import '../sections/casa.css';
+@import '../sections/servicos.css';
+@import '../sections/moeda.css';
+@import '../sections/cofre.css';
+@import '../sections/fecho.css';
+@import '../sections/celular.css';
+@import '../sections/aibeck.css';

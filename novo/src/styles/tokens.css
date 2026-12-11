@@ -1,0 +1,86 @@
+/* Tokens da Sello: cores, tipos, escalas e curvas. */
+:root {
+  /* cor: os papéis (a paleta escolhida, abaixo, preenche cada um) */
+  --hero-fundo: #c1e7e8;    /* o fundo do hero */
+  --hero-tinta: #0b0b0c;    /* o texto do hero */
+  --casa-meio: #e6f4f4;     /* o meio do degradê do hero para o branco */
+  --destaque: #c1e7e8;      /* sílabas, escudinhos, um escudo, título do rodapé, foco */
+  --destaque-tinta: #0b0b0c; /* texto em cima do destaque */
+  --destaque-hover: #b2dfe0;
+  --destaque-chip: #cdeced; /* chips do lastro */
+  --preto: #000;
+  --tinta: #0b0b0c;         /* texto preto */
+  --branco: #fff;
+  --cinza: #6d7474;         /* texto de apoio no claro */
+  --cinza-claro: #9aa5a5;   /* rótulos no claro */
+  --cinza-escuro: #8a8f8f;  /* rótulos no escuro */
+  --fio-claro: rgba(0, 0, 0, 0.08);
+  --fio-escuro: rgba(255, 255, 255, 0.16);
+
+  /* tipo */
+  --serifa: 'Noto Serif Display Variable', 'Times New Roman', serif;
+  --largura-serifa: 87.5%;  /* eixo de largura da Noto Serif Display: os títulos um pouco condensados */
+  --numeral: 'Gloock', 'Times New Roman', serif;
+  --sans: 'Geist Variable', 'Geist', system-ui, sans-serif;
+
+  /* escala de site (docs/escala.md): 1 px de desenho = 1 px de verdade a partir de 1280, só encolhe abaixo */
+  --su: min(1px, 100vw / 1280);
+  --s-h2: calc(64 * var(--su));
+  --s-h3: calc(24 * var(--su));
+  --s-corpo: max(15px, calc(17 * var(--su)));
+  --s-rotulo: max(11px, calc(12 * var(--su)));
+  --s-ui: max(13px, calc(14 * var(--su)));
+  --largura: min(1200px, 100vw - 2 * var(--margem));
+  --margem: max(20px, 1.6vw);
+  --botao-alt: 48px;
+
+  /* escala de cena (hero e cenas presas): acompanha a tela */
+  --tela-a: 100svh;
+
+  /* movimento */
+  --curva: cubic-bezier(0.23, 1, 0.32, 1);
+  --curva-in: cubic-bezier(0.6, 0, 0.84, 0.2);
+  --curva-io: cubic-bezier(0.77, 0, 0.175, 1);
+  --rapido: 0.22s;
+  --medio: 0.45s;
+}
+
+@media (max-width: 1023px), (max-aspect-ratio: 4/5) {
+  :root {
+    --su: min(1px, 100vw / 390);
+    --s-h2: calc(40 * var(--su));
+    --s-h3: calc(20 * var(--su));
+    --s-corpo: 15px;
+    --botao-alt: 48px;
+  }
+}
+
+/* Paletas (data-paleta no <html>). O 3D de cada uma (o estúdio que o cromo reflete, a cor do metal e as moedas)
+   fica em src/paletas.js. */
+html[data-paleta="lavanda"] {
+  --hero-fundo: #d8d3f1; --casa-meio: #ecebf8;
+  --destaque: #d8d3f1; --destaque-hover: #c8c1ec; --destaque-chip: #e2def7;
+}
+html[data-paleta="marfim"] {
+  --hero-fundo: #ece5d6; --hero-tinta: #17140f; --casa-meio: #f4f0e7;
+  --destaque: #d9b56c; --destaque-tinta: #17140f; --destaque-hover: #c9a35a; --destaque-chip: #f1e7cf;
+}
+html[data-paleta="preto"] {
+  --hero-fundo: #0c0c0d; --hero-tinta: #f2f2f0; --casa-meio: #6f7376;
+  --destaque: #d3d9de; --destaque-hover: #c2c9cf; --destaque-chip: #e9ecef;
+}
+html[data-paleta="preto"] .hero .botao { --fundo: var(--branco); --cor-txt: var(--tinta); --fundo-hover: var(--destaque); }
+html[data-paleta="vermelho"] {
+  --hero-fundo: #f01810; --casa-meio: #f6b4ae;
+  --destaque: #f01810; --destaque-hover: #d4140d; --destaque-chip: #fde3e0;
+}
+html[data-paleta="limao"] {
+  --hero-fundo: #e2f29c; --casa-meio: #f1f8d2;
+  --destaque: #e2f29c; --destaque-hover: #d4e886; --destaque-chip: #edf6c4;
+}
+
+html[data-paleta="aibeck"] {
+  --hero-fundo: #cfe8fa; --hero-tinta: #06101f; --casa-meio: #e6f3fd;
+  --destaque: #5fd0ff; --destaque-tinta: #06101f; --destaque-hover: #3cc2f7; --destaque-chip: #d6f0fd;
+  --tinta: #06101f; --cinza: #5d6b7c; --cinza-claro: #8796a8;
+}
