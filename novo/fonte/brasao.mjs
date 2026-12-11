@@ -29,7 +29,7 @@ const entrada = process.argv[2] ?? join(raiz, 'fonte/aguia.svg');
 const N = 1024;        // grade de trabalho (px); o desenho cabe em N - 2P
 const P = 20;          // folga em volta
 const A = 2.0;        // redondeza: ~1,41 faz das partes finas tubos de seção redonda
-const TETO = 170;       // altura máxima aproximada das partes largas (px da grade): achata as cúpulas grandes
+const TETO = 110;       // altura máxima aproximada das partes largas (px da grade): achata as cúpulas grandes
 const PASSO_BORDA = 2.2; // espaço entre pontos na borda (px)
 const PASSO_MIOLO = 8;   // espaço entre pontos no miolo (px)
 // ----------------------------------------------------------------------------------------------------------------

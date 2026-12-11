@@ -17,6 +17,7 @@ export function diretorAguia({ palco, aguia }) {
     const r = vHero.getBoundingClientRect(), s = scrollY;
     fixo = { x: r.left + r.width / 2, y: r.top + s + r.height / 2, h: r.height };
     // o giro do rodapé começa quando a vaga entra pelo pé da tela e termina no fim da página
+    if (!vFecho) return;
     const f = vFecho.getBoundingClientRect();
     fechoIni = f.top + s - innerHeight * 1.05;
     fechoFim = Math.max(fechoIni + 1, document.documentElement.scrollHeight - innerHeight);
@@ -34,7 +35,7 @@ export function diretorAguia({ palco, aguia }) {
     const H = innerHeight;
     const rC = casa.getBoundingClientRect();
     const rA = vAno.getBoundingClientRect();
-    const rF = vFecho.getBoundingClientRect();
+    const rF = vFecho ? vFecho.getBoundingClientRect() : { top: 1e9, bottom: 1e9 };
     if (rF.top < H * 1.1 && rF.bottom > -20) {
       const c = centro(rF), t = clamp((scrollY - fechoIni) / (fechoFim - fechoIni));
       pose.x = c.x; pose.y = c.y; pose.h = c.h;

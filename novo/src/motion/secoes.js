@@ -161,11 +161,4 @@ export function fecho() {
   const titulo = linhas(document.querySelector('.fecho__titulo'));
   const resto = pecas([...document.querySelectorAll('.fecho__lado, .fecho__grade > div, .fecho__legal')], { y: 16 });
   marco(document.querySelector('.fecho__corpo'), { linha: 0.82, entrar: () => { titulo.entrar(); resto.entrar(0.2, 0.06); }, sair: () => { titulo.sair(); resto.sair(); } });
-  const mono = [...document.querySelectorAll('.fecho__s, .fecho__o')];
-  gsap.set(mono, { yPercent: 110 });
-  marco(document.querySelector('.fecho__mono'), {
-    linha: 0.98,
-    entrar: () => gsap.to(mono, { yPercent: 14, duration: 1.2, ease: 'se-out', stagger: 0.08 }),
-    sair: () => gsap.to(mono, { yPercent: 110, duration: 0.5, ease: 'se-in' }),
-  });
 }

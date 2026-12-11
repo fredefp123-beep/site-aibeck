@@ -18,7 +18,7 @@ function abas(botoes, attr, aoEscolher) {
 
 // ---------------------------------------------------------------- console AIBeck OS
 const SEG = {
-  b2b: { nome: 'B2B & Vendas', receita: 482, pipe: '1,2 mi', conv: '24,8%', neg: 148, contatos: ['Orion Tech', 'Grupo Atlas', 'Nexa Digital', 'Cobalto Lab'], item: 'proposta', msg: 'Queria uma proposta para 20 usuários.' },
+  b2b: { nome: 'Operação completa', receita: 482, pipe: '1,2 mi', conv: '24,8%', neg: 148, contatos: ['Orion Tech', 'Grupo Atlas', 'Nexa Digital', 'Cobalto Lab'], item: 'proposta', msg: 'Queria uma proposta para 20 usuários.' },
   clinica: { nome: 'Clínicas', receita: 236, pipe: '410 mil', conv: '31,2%', neg: 212, contatos: ['Marina Souza', 'João Lima', 'Ana Costa', 'Paulo Reis'], item: 'consulta', msg: 'Tem horário para avaliação essa semana?' },
   varejo: { nome: 'Varejo & E-commerce', receita: 318, pipe: '640 mil', conv: '3,9%', neg: 1240, contatos: ['Pedido #4821', 'Pedido #4822', 'Carrinho #990', 'Pedido #4825'], item: 'pedido', msg: 'Meu pedido já saiu para entrega?' },
   servicos: { nome: 'Serviços', receita: 154, pipe: '380 mil', conv: '28,4%', neg: 96, contatos: ['Reforma Lima', 'Contrato Vale', 'Manutenção Sol', 'Obra Central'], item: 'orçamento', msg: 'Preciso de um orçamento para a próxima semana.' },
@@ -31,6 +31,7 @@ function telaConsole(mod, s) {
     case 'pipeline': return `<p class="rotulo">Pipeline CRM · negócios e etapas</p><div class="etapas">${['Entrada', 'Em contato', 'Proposta', 'Fechado'].map((e, i) => `<div><small>${e}</small><i>${s.contatos[i]}</i></div>`).join('')}</div>`;
     case 'bi': return `<p class="rotulo">Dashboards · BI em tempo real</p><div class="kpis"><span><small>Meta do mês</small><b>72%</b></span><span><small>Atividades</small><b>214</b></span><span><small>Tempo de resposta</small><b>2 min</b></span></div><div class="barras">${['Seg', 'Ter', 'Qua', 'Qui', 'Sex'].map((d, i) => `<span><i style="--v:${[46, 63, 58, 81, 74][i]}"></i><small>${d}</small></span>`).join('')}</div>`;
     case 'fluxos': return `<p class="rotulo">Automações · fluxos e atividades</p><ol class="fluxo"><li><small>Gatilho</small>Novo contato · WhatsApp / site</li><li><small>IA</small>Qualificar intenção e prioridade</li><li><small>CRM</small>Registrar oportunidade no funil</li><li><small>Equipe</small>Notificar responsável</li></ol>`;
+    case 'consultoria': return `<p class="rotulo">Consultoria comercial · o método por trás do sistema</p><ol class="fluxo"><li><small>Semana 1</small>Diagnóstico do funil, metas e gargalos</li><li><small>Semana 2</small>Processo, playbook e rituais do time</li><li><small>Semana 3</small>AIBeck OS configurado no seu processo</li><li><small>Contínuo</small>Treinamento, indicadores e ajustes</li></ol><div class="bolha">“Antes de vender uma ferramenta, a gente entende como sua empresa vende.”<small>Consultoria comercial AIBeck · conduzida por quem vive vendas</small></div>`;
     default: return `<p class="rotulo">Administração · configurações e canais</p><ul class="lista">${linhas([['WhatsApp', 'Canal de atendimento', 'demo'], ['Site', 'Formulário de contato', 'demo'], ['Usuários', '6 perfis com permissões', ''], ['LGPD', 'Registro de acessos', 'ativo']])}</ul>`;
   }
 }
@@ -218,7 +219,6 @@ function vitrine() {
   $('[data-produto-ir]')?.addEventListener('click', () => setTimeout(() => ir(3), 600));
   const pausa = $('[data-vt-pausa]', raiz);
   pausa.addEventListener('click', () => { pausado = !pausado; pausa.textContent = pausado ? '▶' : 'II'; pausa.setAttribute('aria-label', pausado ? 'Continuar' : 'Pausar'); t0 = performance.now(); });
-  raiz.addEventListener('mouseenter', () => { pausado = true; }); raiz.addEventListener('mouseleave', () => { pausado = pausa.textContent === '▶'; t0 = performance.now() - (parseFloat(abasV[i].style.getPropertyValue('--prog')) || 0) * TEMPO; });
   document.addEventListener('vitrine:on', () => { visivel = true; t0 = performance.now(); });
   document.addEventListener('vitrine:off', () => { visivel = false; });
   gsap.ticker.add(() => {
@@ -337,6 +337,63 @@ function formulario({ lenis }) {
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !caixa.hidden) fechar(); });
 }
 
+
+// ---------------------------------------------------------------- números que contam
+function numeros() {
+  const els = $$('[data-conta]');
+  if (!els.length) return;
+  let foi = false;
+  const io = new IntersectionObserver((e) => {
+    if (!e[0].isIntersecting || foi) return;
+    foi = true; io.disconnect();
+    els.forEach((el, i) => {
+      const o = { v: 0 }, alvo = +el.dataset.conta;
+      gsap.to(o, { v: alvo, duration: REDUZIDO ? 0 : 1.6, delay: i * 0.12, ease: 'se-out', onUpdate: () => { el.textContent = Math.round(o.v); } });
+    });
+    if (!REDUZIDO) gsap.fromTo('.numeros__lista li', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'se-out', stagger: 0.1 });
+  }, { threshold: 0.35 });
+  io.observe($('.numeros'));
+}
+
+// ---------------------------------------------------------------- cases: faixa lateral em 3D presa à rolagem
+function trilho() {
+  const raiz = $('[data-trilho]');
+  if (!raiz) return;
+  const faixa = $('[data-faixa]', raiz), cards = $$('.card', faixa), prog = $('[data-trilho-prog]', raiz);
+  let distancia = 0;
+  const medir = () => {
+    distancia = Math.max(0, faixa.scrollWidth - innerWidth + Math.max(40, innerWidth * 0.08));
+    raiz.style.height = `calc(100svh + ${distancia}px)`;
+  };
+  medir(); addEventListener('resize', medir);
+  new ResizeObserver(medir).observe(faixa);
+  gsap.ticker.add(() => {
+    const r = raiz.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+    faixa.style.transform = `translate3d(${(-p * distancia).toFixed(1)}px,0,0)`;
+    prog.style.transform = `scaleX(${p.toFixed(3)})`;
+    const meio = innerWidth / 2;
+    for (const c of cards) {
+      const b = c.getBoundingClientRect();
+      const d = Math.max(-1.4, Math.min(1.4, (b.left + b.width / 2 - meio) / innerWidth));
+      const ativo = Math.abs(d) < 0.22;
+      c.style.transform = REDUZIDO ? '' : `perspective(1400px) rotateY(${(-d * 28).toFixed(2)}deg) scale(${(1 - Math.min(0.14, Math.abs(d) * 0.16)).toFixed(3)}) translateZ(${(-Math.abs(d) * 120).toFixed(1)}px)`;
+      c.classList.toggle('ativo', ativo);
+    }
+  });
+}
+
+// ---------------------------------------------------------------- fim: o horizonte com o logo metálico
+function finale() {
+  const el = $('.final');
+  if (!el) return;
+  let cena = null;
+  new IntersectionObserver((e) => {
+    if (e[0].isIntersecting && !cena) import('../gl/horizonte.js').then((m) => { cena = m.criarHorizonte(el, '/logo-aibeck.webp') || true; });
+  }, { rootMargin: '400px' }).observe(el);
+}
+
 export function demos({ lenis }) {
-  console_(); ia(); whiteLabel(); simulador(); guia(); sitesReais(); vitrine(); carrossel(); navTopo(); laboratorio(); formulario({ lenis });
+  console_(); ia(); whiteLabel(); simulador(); guia(); sitesReais(); vitrine(); carrossel(); navTopo(); numeros(); trilho(); finale(); laboratorio(); formulario({ lenis });
 }
