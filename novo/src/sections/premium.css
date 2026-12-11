@@ -674,3 +674,36 @@ html.com-abertura:not(.abertura-viva) .wpp { opacity: 0; }
 .modelos__desk .if-print img { height: auto !important; object-fit: initial !important; }
 .so-cel { display: none; }
 @media (max-width: 1023px), (max-aspect-ratio: 4/5) { .so-desk { display: none; } .so-cel { display: inline; } }
+
+/* ===================== acabamento final ===================== */
+/* posicionamento: a frase pequena abre, o que fazemos vem grande */
+.posic__pre { margin-top: 14px; font-size: max(15px, calc(17 * var(--su))); font-weight: 600; letter-spacing: 0.01em; color: rgba(234, 246, 255, 0.6); }
+.guia .posic__titulo { margin-top: 10px; font-size: max(30px, calc(52 * var(--su))); line-height: 1; text-transform: none; letter-spacing: -0.04em; }
+.guia .posic__titulo em { font-style: normal; background: var(--gradiente); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 1023px), (max-aspect-ratio: 4/5) { .guia .posic__titulo { font-size: 31px; } }
+
+/* grão fino sobre a página: tira o aspecto chapado das cores digitais */
+body::after { content: ""; position: fixed; inset: 0; z-index: 58; pointer-events: none; opacity: 0.05; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* todos os botões na linguagem da marca (pílula em degradê ou contorno) */
+.botao { border-radius: 999px !important; clip-path: none !important; min-height: 48px; padding: 0 24px; background: linear-gradient(100deg, #d6fbe9 0%, #b9eef0 45%, #a9d6ff 100%) !important; color: #04101f !important; font-weight: 650; box-shadow: 0 10px 30px -12px rgba(120, 220, 255, 0.55); }
+.botao::before, .botao::after { display: none !important; }
+.botao--linha { background: rgba(4, 16, 31, 0.5) !important; color: #eaf6ff !important; border: 1px solid rgba(170, 220, 255, 0.35); box-shadow: none; }
+.lastro .botao--linha, .cofre .botao--linha { color: var(--tinta) !important; background: transparent !important; border-color: rgba(0, 0, 0, 0.2); }
+.botao--mini { min-height: 44px; padding: 0 20px; }
+@media (hover: hover) { .botao:hover { transform: translateY(-2px); } }
+
+/* seções de fecho no escuro, com brilho da marca */
+.proximo { background: radial-gradient(60% 80% at 50% 0%, rgba(31, 139, 255, 0.28), transparent 70%), #02060d !important; }
+.proximo .bloco__sub { color: rgba(234, 246, 255, 0.7) !important; }
+.insta { background: radial-gradient(50% 70% at 50% 100%, rgba(122, 92, 255, 0.2), transparent 70%), #02060d !important; }
+
+/* divisórias e cartões com borda de luz sutil */
+.bloco--escuro + .bloco--escuro, .bloco--escuro + .fund, .fund + .bloco--escuro { border-top: 1px solid rgba(63, 210, 255, 0.08); }
+.rotulo { font-weight: 600; }
+.bloco--escuro .rotulo:first-child, .consult .rotulo, .sis .rotulo { color: #7fe1ff; }
+.bloco__titulo { line-height: 0.94; }
+h1, h2, h3 { font-feature-settings: "ss01", "cv11"; }
+a, button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #3fd2ff; outline-offset: 3px; }
