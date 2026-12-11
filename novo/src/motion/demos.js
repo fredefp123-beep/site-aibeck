@@ -433,6 +433,11 @@ function fundador() {
   io2.observe(raiz);
 }
 
+function revelar() {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  $$('[data-revela]').forEach((el) => io.observe(el));
+}
+
 export function demos({ lenis }) {
-  console_(); ia(); whiteLabel(); simulador(); guia(); sitesReais(); vitrine(); carrossel(); navTopo(); numeros(); trilho(); finale(); fundador(); laboratorio(); formulario({ lenis });
+  console_(); ia(); whiteLabel(); simulador(); guia(); sitesReais(); vitrine(); carrossel(); navTopo(); numeros(); trilho(); finale(); fundador(); revelar(); laboratorio(); formulario({ lenis });
 }

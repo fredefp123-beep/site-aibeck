@@ -152,7 +152,7 @@ export async function criarMoedas(palco, paleta) {
     moedas.instanceMatrix.needsUpdate = true;
     // depois que o anel abre, o logo das moedas passa a trocar de cor devagar, cada uma num tom do degradê
     const hsl = { h: 0, s: 0, l: 0 };
-    for (let i = 0; i < N; i++) {
+    for (let i = 1; i < N; i++) { // a primeira moeda é sempre o azul da marca
       tonsBase[i].getHSL(hsl);
       cores[i].setHSL((hsl.h + tempo * 0.05 + i * 0.083) % 1, Math.max(0.65, hsl.s), Math.min(0.58, Math.max(0.42, hsl.l)));
       moedas.setColorAt(i, cores[i]);

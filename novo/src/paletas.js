@@ -7,7 +7,7 @@ export const PALETAS = {
     estudio: { alto: '#ffffff', meio: '#7fd8ff', baixo: '#0b3d7a', faixa: '#01050c', luz: '#ffffff', borda: '#b8ecff', chao: '#0a2448' },
     irid: 0.35,
     cromo: '#dff4ff',
-    moedas: ['#1f8bff', '#7a5cff', '#3fd2ff', '#ff4fa3', '#5ff0b8', '#ffb84d', '#0c3a78', '#c8d4e0', '#9b6bff', '#00d4c0', '#ff7a59', '#0a0f18'],
+    moedas: ['#1f6fff', '#7a5cff', '#3fd2ff', '#ff4fa3', '#5ff0b8', '#ffb84d', '#0c3a78', '#c8d4e0', '#9b6bff', '#00d4c0', '#ff7a59', '#0a0f18'],
   },
   agua: {
     nome: 'Verde-água', tema: '#c1e7e8', escuro: false,
