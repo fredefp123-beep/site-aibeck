@@ -707,3 +707,18 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 58; pointer-event
 h1, h2, h3 { font-feature-settings: "ss01", "cv11"; }
 a, button { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid #3fd2ff; outline-offset: 3px; }
+
+/* ===================== alinhamento ===================== */
+/* todo bloco de conteúdo centralizado na mesma largura (1280) */
+.bloco > *:not(.trilho):not(.modelos__abas) { margin-left: auto !important; margin-right: auto !important; max-width: 1280px; }
+.consult__entregas, .sis__mosaico, .sis__recursos, .sis__passos, .consult__faixa, .consult__pe, .consult__topo { width: 100%; }
+/* mosaico de sistemas: duas colunas iguais, o último ocupa a linha toda */
+.sis__mosaico { grid-template-columns: repeat(2, 1fr); }
+.sis__item, .sis__item--g { grid-column: auto; }
+.sis__item:last-child { grid-column: 1 / -1; }
+.sis__recursos { justify-content: center; }
+.sis__botoes, .consult__pe .hero__botoes { justify-content: center; }
+.consult__pe { justify-content: center; text-align: center; flex-direction: column; }
+.consult__pe p { margin: 0 auto; }
+.sis__passos { text-align: left; }
+@media (max-width: 1023px), (max-aspect-ratio: 4/5) { .sis__mosaico { grid-template-columns: 1fr; } .sis__item:last-child { grid-column: auto; } }

@@ -10,7 +10,7 @@ export async function criarBrasao(palco, paleta) {
   // desenho oficial nas duas faces (vidro brilhante) e a borda em metal polido que reflete o estúdio.
   const tex = await new THREE.TextureLoader().loadAsync(`${import.meta.env.BASE_URL}3d/logo-oficial.png`);
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-  const L = 1, R = 0.22, PROF = 0.09, BIS = 0.035;
+  const L = 1, R = 0.135, PROF = 0.07, BIS = 0.02;
   const forma = new THREE.Shape();
   forma.moveTo(R, 0); forma.lineTo(L - R, 0); forma.quadraticCurveTo(L, 0, L, R); forma.lineTo(L, L - R);
   forma.quadraticCurveTo(L, L, L - R, L); forma.lineTo(R, L); forma.quadraticCurveTo(0, L, 0, L - R); forma.lineTo(0, R); forma.quadraticCurveTo(0, 0, R, 0);
@@ -23,7 +23,7 @@ export async function criarBrasao(palco, paleta) {
     const x = pos.getX(i) + L / 2, y = pos.getY(i) + L / 2, verso = pos.getZ(i) < 0;
     uv.setXY(i, verso ? 1 - x : x, y);
   }
-  const face = new THREE.MeshPhysicalMaterial({ map: tex, emissiveMap: tex, emissive: new THREE.Color('#ffffff'), emissiveIntensity: 0.32, metalness: 0.25, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 0.45 });
+  const face = new THREE.MeshPhysicalMaterial({ map: tex, emissiveMap: tex, emissive: new THREE.Color('#ffffff'), emissiveIntensity: 1, metalness: 0, roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.25, envMapIntensity: 0.12, color: new THREE.Color('#000000') });
   const borda = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#0d2a52'), metalness: 1, roughness: 0.2, envMapIntensity: 1.1, iridescence: 0.25, iridescenceIOR: 1.4 });
   const malha = new THREE.Mesh(geo, [face, borda]);
   const altura = L + BIS * 2;
@@ -66,9 +66,9 @@ export async function criarBrasao(palco, paleta) {
     piv.position.copy(v);
     piv.scale.setScalar((pose.h * palco.k) / altura);
     giro.rotation.set(
-      pose.pitch + mola.y * 0.16 + Math.sin(ocioso * 0.7) * 0.035 * resp,
-      pose.yaw + mola.x * 0.32 + Math.sin(ocioso * 0.42) * 0.3 * resp,
-      pose.roll + Math.sin(ocioso * 0.6 + 1) * 0.02 * resp,
+      pose.pitch + mola.y * 0.08,
+      pose.yaw + mola.x * 0.14,
+      pose.roll,
     );
     const op = pose.opacidade;
     for (const m of malha.material) { m.transparent = op < 0.999; m.opacity = op; }
