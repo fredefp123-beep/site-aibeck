@@ -650,3 +650,27 @@ html.com-abertura:not(.abertura-viva) .wpp { opacity: 0; }
   .posic__riscado { white-space: normal; }
 }
 @media (max-width: 1023px), (max-aspect-ratio: 4/5) { .posic__titulo { font-size: 36px; } .posic__lead { font-size: 20px; } .posic__txt { font-size: 15.5px; } .numeros__frase { font-size: 24px; } }
+
+/* ===================== rodada 8 ===================== */
+/* posicionamento compacto ao lado do guia */
+.guia .guia__grade { align-items: center; }
+.guia .posic { padding: 0; text-align: left; background: none; overflow: visible; }
+.guia .posic > * { max-width: none; margin-left: 0; margin-right: 0; }
+.guia .posic__titulo { margin-top: 14px; font-size: max(32px, calc(58 * var(--su))); }
+.guia .posic__lead { margin-top: 20px; font-size: max(18px, calc(22 * var(--su))); }
+.guia .posic__txt { margin-top: 14px; font-size: 15.5px; max-width: 52ch; }
+.guia .posic__palavras { justify-content: flex-start; margin-top: 16px; gap: 8px; }
+.guia .posic__palavras li { padding: 8px 14px; font-size: 14px; }
+.posic__cta { margin-top: 22px; font-size: 14px; font-weight: 600; color: #7fe1ff; }
+.posic__cta span { display: inline-block; animation: seta 1.4s ease-in-out infinite; }
+@keyframes seta { 50% { transform: translateX(5px); } }
+@media (max-width: 1023px), (max-aspect-ratio: 4/5) {
+  .guia .posic__titulo { font-size: 30px; }
+  .guia .posic__lead { font-size: 18px; }
+  .guia .posic__palavras li { padding: 7px 12px; font-size: 13px; }
+  .posic__cta span { transform: rotate(90deg); animation: none; }
+}
+/* prévia dos sites: a imagem mantém a altura real e rola */
+.modelos__desk .if-print img { height: auto !important; object-fit: initial !important; }
+.so-cel { display: none; }
+@media (max-width: 1023px), (max-aspect-ratio: 4/5) { .so-desk { display: none; } .so-cel { display: inline; } }
