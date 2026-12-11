@@ -171,17 +171,25 @@ function sitesReais() {
   const desk = $('[data-tela-desk]'), cel = $('[data-tela-cel]');
   if (!desk) return;
   let atual = '';
-  const montar = (url) => {
+  // no celular (ou tela de toque) os sites não entram ao vivo: um site pesado dentro da página trava a rolagem
+  // e a memória do aparelho. Mostra o print da página inteira rolando sozinho e abre o site real numa aba.
+  const leve = matchMedia('(max-width: 1023px), (hover: none)').matches;
+  const montar = (url, print) => {
     if (url === atual) return; atual = url;
-    const ifr = (cls) => `<iframe class="${cls}" src="${url}" title="Site entregue pela AIBeck" loading="lazy" referrerpolicy="no-referrer"></iframe>`;
-    desk.innerHTML = ifr('if-desk'); cel.innerHTML = ifr('if-cel');
+    if (leve) {
+      desk.innerHTML = `<div class="if-print"><img src="${print}" alt="Prévia do site entregue pela AIBeck" loading="lazy"></div>`;
+      cel.innerHTML = '';
+    } else {
+      const ifr = (cls) => `<iframe class="${cls}" src="${url}" title="Site entregue pela AIBeck" loading="lazy" referrerpolicy="no-referrer"></iframe>`;
+      desk.innerHTML = ifr('if-desk'); cel.innerHTML = ifr('if-cel');
+    }
     $('[data-site-url]').textContent = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
     $('[data-site-link]').href = url;
   };
   const botoes = $$('[data-site]');
-  abas(botoes, 'aria-selected', (b) => { montar(b.dataset.site); track('real_site_view', { site: b.textContent.trim() }); });
+  abas(botoes, 'aria-selected', (b) => { montar(b.dataset.site, b.dataset.print); track('real_site_view', { site: b.textContent.trim() }); });
   // carrega o primeiro só quando a seção chega perto (os sites são pesados)
-  const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { montar(botoes[0].dataset.site); io.disconnect(); } }, { rootMargin: '600px' });
+  const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { montar(botoes[0].dataset.site, botoes[0].dataset.print); io.disconnect(); } }, { rootMargin: '600px' });
   io.observe(desk);
   // escala: o iframe é desenhado em 1440 x 900 (computador) e 390 x 844 (celular) e reduzido para caber
   const escalar = () => {

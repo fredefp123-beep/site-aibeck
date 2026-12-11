@@ -462,3 +462,6 @@ html.com-abertura:not(.abertura-viva) .wpp { opacity: 0; }
   .nav__painel { z-index: 89; }
   html:has(.nav.painel-aberto) :is(.wpp, .consent) { display: none; }
 }
+.if-print { position: absolute; inset: 0; overflow: hidden; }
+.if-print img { width: 100%; display: block; animation: rolaCard 18s ease-in-out infinite alternate; }
+@media (max-width: 1023px), (hover: none) { .modelos__acoes [data-site-link] { order: -1; } }
